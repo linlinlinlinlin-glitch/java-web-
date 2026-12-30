@@ -1,1 +1,277 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java Web 零基础复习手册</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#19334b;font:17px/1.85 "Microsoft YaHei",sans-serif;margin:0}main{max-width:940px;margin:auto;padding:16px}section,header{background:white;padding:clamp(16px,4vw,44px);border-radius:15px;margin:22px 0}header{background:#12344a;color:white}nav{margin:16px 0}header a{color:#9de8d8;display:inline-block;margin:4px 22px 3px 0}h1,h2,h3{line-height:1.4}h2{border-bottom:3px solid #008775;padding-bottom:12px}h3,summary{color:#007465;margin:26px 0 6px}small{color:#587183}p{margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e43;color:#e3f7ff;padding:17px;border-radius:9px;font:15px/1.65 Consolas,monospace}aside,details{background:#e9f7f3;padding:12px 16px;margin:15px 0;border-left:4px solid #158772}summary{cursor:pointer;margin:0;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:.94em;margin:16px 0}td,th{padding:8px;border:1px solid #cedde1;text-align:left;overflow-wrap:anywhere}th{background:#edf3f6}a{color:#067566}button{padding:9px;background:#def5ef;border:none;border-radius:6px;cursor:pointer}footer{text-align:right}section{overflow-wrap:anywhere}
+@media print{body,pre,header,header a{background:white;color:black;font-size:10.5pt}section{break-before:page}main,section,header{padding:0;margin:0}pre,details,tr,aside{break-inside:avoid}pre{border:1px solid #aaa;font-size:9pt}h3,h2{break-after:avoid}button,footer{display:none}}
+</style><main><header id="top">JAVA WEB　 /　 第三版课程复习<h1>Java Web 零基础复习手册</h1>从提交表单到数据库查询　·　课堂代码导读与自测<nav><a href="#start">新手演示</a><a href="#list">课件目录</a><a href="#s0">00 零基础先看这里</a><a href="#s1">02 架构、部署与 HTTP</a><a href="#s2">03 Servlet 请求与响应</a><a href="#s3">04 Cookie 与 Session</a><a href="#s4">05 JSP、EL 和 JSTL</a><a href="#s5">06 过滤器与监听器</a><a href="#s6">09 JDBC 数据库编程</a><a href="#s7">串讲 从输入编号到显示结果</a><a href="#s8">补充 07、08、10、11 章</a><a href="#s9">模拟自测 先做再展开答案</a><a href="#s10">考前速查与复习安排</a></nav><button onclick="answers(true)">展开全部答案</button>　<button onclick="answers(false)">收起答案</button>　<button onclick="window.print()">打印或另存为 PDF</button>　Ctrl + F 搜索</header><section id="list"><h2>课件目录 · 884 页</h2><form action="search.html"><input name="q" placeholder="例如：请求转发" required> <button>搜索全部课件</button></form><a href="02.html">第2章 Web应用构建和部署基础（115 页）</a><br><a href="03.html">第3章 Servlet（87 页）</a><br><a href="04.html">第4章 会话及会话技术（46 页）</a><br><a href="05.html">第5章 JSP（94 页）</a><br><a href="06.html">第6章 Servlet高级特性（71 页）</a><br><a href="07.html">第7章 Vue.js（131 页）</a><br><a href="08.html">第8章 异步请求和JSON（37 页）</a><br><a href="09.html">第9章 数据库编程（59 页）</a><br><a href="10.html">第10章 综合项目-网上衣橱（123 页）</a><br><a href="11.html">第11章 Java企业级开发框架入门（121 页）</a><br><p>图片与网页放在一起使用。点章节只打开该章，点图片看大图。下方是互动演示和复习手册。</p></section><style>
+#library{scroll-margin-top:15px}input,select,button{font:inherit;max-width:100%;padding:6px 11px;border:1px solid #bacfd4;border-radius:7px;color:#12344a}button:hover{background:#ace9dc}button:disabled{opacity:.45}#library article{border-top:2px solid #bcd9dc;margin:24px 0;padding:18px 0}article p{white-space:pre-wrap}article img{max-width:100%;display:block;margin:12px auto;cursor:zoom-in;background:#f4f7f8}article img.big{max-width:none;width:150%;cursor:zoom-out}figure{overflow:auto;margin:0}#hits{line-height:1.8}#hits table{display:block;overflow:auto}#hits td{min-width:90px}#hits td:last-child{min-width:180px}#hits tr:first-child{background:#e4f1f2}mark{background:#ffdf87}.row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;align-items:center}.primary{background:#12665f;color:white}.primary:hover{background:#0f514c}#quick{position:fixed;bottom:12px;right:10px;background:#133950;color:white;text-decoration:none;padding:6px 12px;border-radius:9px;font-size:14px}#trace{white-space:pre-wrap}#info{color:#146961;font-weight:bold}
+@media print{#quick,.row{display:none}article{break-before:page}}
+</style>
+<section id="start"><h2>第一次学，先试一下</h2>
+<p>假设你在学校网站填写昵称。试着把“小林”换成自己的昵称，点一下提交，再看下面四行跟着变。这里是本地演示，不会把你的输入发到网上。</p>
+<div class="row"><input id="nickname" value="小林" maxlength="20" aria-label="昵称"><button class="primary" onclick="demo()">模拟提交</button></div>
+<aside id="trace"></aside>
+<p>想一想，为什么输入框里写“小林”，Java 代码却写 name？就像填写表格时，“姓名”是栏目名，“小林”是填写的内容。程序按栏目名取值，所以换一个人填写，代码也不用改。试试删空输入再提交。</p>
+<h3>今天只做这三件事</h3>
+<p>① 读<a href="#s0">入门表单</a>，能指出谁发消息，谁收消息。② 看<a href="#s2">第一个 Servlet</a>，找出接收和回复各是哪一行。③ 点下面的按钮读老师的对应页。先能看懂，再练默写。</p>
+<div class="row"><button onclick="go(2,87)">HTTP 是什么</button><button onclick="go(3,10)">Servlet 是什么</button><button onclick="go(3,30)">生命周期</button><button onclick="go(4,10)">为什么需要会话</button></div>
+<details><summary>遇到英文就卡住？先读这张小词表</summary>
+<p>浏览器（客户端）负责发出请求、显示结果。服务器是接收和处理请求的一方。HTTP 是双方约定的消息格式。</p>
+<p>request 是你交出去的表，response 是收到的答复。parameter 是你填的内容，attribute 是程序处理时附加的资料。</p>
+<p>Tomcat 负责找到并调用对应的 Java 程序。Servlet 处理具体请求。JSP 负责把结果排成网页。数据库长期保存信息，JDBC 让 Java 可以读写这些信息。</p>
+<p>变量就像贴了名字的盒子。String 表示装文字，int 表示装整数。方法是一段能反复调用的操作。get 常指取出，set 常指设置。括号里是交给方法的内容。</p></details></section>
+<script>
+const el=id=>document.getElementById(id)
+function demo(){let v=el('nickname').value.trim();el('trace').textContent=['① 浏览器提交　name = '+(v||'（空）'),'② Tomcat 根据 /hello 找到 HelloServlet','③ Java 用 req.getParameter("name") 取出 '+(v||'空字符串'),'④ 浏览器显示　你好，'+(v||'同学')].join('\n')}
+demo()
+function go(n,p){location.href=String(n).padStart(2,'0')+'.html#p'+p}</script><section id="s0"><h2>00 零基础先看这里</h2><small>依据《Java Web复习要点（第三版）》、第 2～11 章课件和配套项目。页码按 PPT 含封面从 1 开始。</small><aside>老师列出第 2、3、4、5、6、9 章。题型有选择、判断、计算（编程），填空和简答带问号。开卷仅限课本和上课学习资料，本整理稿能否带入需以老师要求为准。</aside><h3>一次请求发生了什么</h3><p>你在网页填姓名，提交后看到“你好，小林”。浏览器负责显示表单、发送数据。服务器上的 Tomcat 找到 Java 程序处理数据，返回结果。练习时一台电脑可以同时扮演两种角色。</p><pre>浏览器 → HTTP 请求 → Tomcat → Servlet → 可选的数据库查询
+浏览器 ← HTTP 响应 ← Tomcat ← Servlet 或 JSP 生成内容
+HTML 决定页面元素，CSS 决定外观，JavaScript 在浏览器处理交互。Java 在本课负责服务器端工作，JSP 在服务器生成 HTML，SQL 用来读写数据库。
++从表单读到 Java
+@参照 chapter01 的 login.html 和 chapter03 的 RequestServlet03.java 改写。假设页面位于应用根目录。
+:&lt;form action=&quot;requestservlet03&quot; method=&quot;get&quot;&gt;
+  &lt;input name=&quot;username&quot; value=&quot;lisi&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; name=&quot;sports&quot; value=&quot;run&quot; checked&gt;跑步
+  &lt;input type=&quot;checkbox&quot; name=&quot;sports&quot; value=&quot;swim&quot; checked&gt;游泳
+  &lt;button type=&quot;submit&quot;&gt;提交&lt;/button&gt;
+&lt;/form&gt;
+</pre><p>action 指接收路径，method 指请求方式。name 是服务器取值用的键，value 是值。只写 id 没有 name 的普通输入框不会随表单提交。勾选两项就发送两个同名值。</p><pre>GET /chapter03/requestservlet03?username=lisi&amp;sports=run&amp;sports=swim HTTP/1.1
+</pre><p>问号后按 &amp; 拆开，再按等号分出名字和值。Java 端这样读：</p><pre>String name = req.getParameter(&quot;username&quot;);
+String[] sports = req.getParameterValues(&quot;sports&quot;);
+if (sports != null) {
+    for (String item : sports) {
+        System.out.println(item);
+    }
+}
+</pre><table><tr><th>写法</th><th>读法</th></tr><tr><td>String name = ...;</td><td>声明字符串变量，保存右侧返回的 lisi。分号结束一句</td></tr><tr><td>req.方法名(参数)</td><td>请请求对象执行操作，括号里是提供的信息</td></tr><tr><td>String[] 和 for (... : sports)</td><td>字符串数组。每次取一个元素给 item，依次输出 run、swim</td></tr><tr><td>null 和 &quot;&quot;</td><td>没有对象和长度为零的字符串。先判空再调用方法</td></tr><tr><td>== 和 equals</td><td>基本数值可用 == 比较，比较字符串内容用 &quot;lisi&quot;.equals(name)</td></tr><tr><td>new Cookie(...)</td><td>创建对象。类是类型，对象是具体实例</td></tr><tr><td>(String) obj</td><td>把已知是字符串的对象当作 String 使用。数字文本转整数用 Integer.parseInt</td></tr><tr><td>extends / implements</td><td>继承父类 / 实现接口规定的方法。@Override 表示重写</td></tr><tr><td>void / return / throws</td><td>无返回值 / 结束当前方法，可带回结果 / 声明可能抛出的异常</td></tr></table><aside>System.out.println 写到服务器控制台。给浏览器写文字用 resp.getWriter()。读课堂代码先找 @WebServlet，再找 doGet 或 doPost，最后看数据从哪来、到哪去。</aside><details><summary>取消全部勾选，直接访问 sports.length 会怎样？</summary>缺少参数时返回 null，访问长度会产生空指针异常。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s1"><h2>02 架构、部署与 HTTP</h2><small>课件 8–15 架构 · 16–31 XML · 32–62 Tomcat · 63–85 Maven · 86–105 请求 · 106–115 响应</small><pre>http://localhost:8080/chapter03/hello?name=Lin
+协议    主机      端口  应用路径   映射  查询参数
+</pre><p>localhost 指本机。Tomcat 监听端口，按应用路径选项目，再按 /hello 找 Servlet。实际应用路径由部署配置决定，可与项目名不同。根应用的 getContextPath() 返回空字符串。</p><table><tr><th>架构</th><th>使用方式</th><th>特点</th></tr><tr><td>C/S 客户端与服务器</td><td>专用客户端</td><td>可深入使用本机功能，更新需分发</td></tr><tr><td>B/S 浏览器与服务器</td><td>浏览器访问网站</td><td>主要在服务器更新，浏览器负责显示和交互</td></tr></table><p>Tomcat 是 Web 服务器和 Servlet 容器，接收请求并管理 Servlet 生命周期。JDK 提供编译运行 Java 所需工具。IDEA 用来写代码和配置运行环境。Maven 根据 pom.xml 管理依赖、编译及打包。</p><h3>认出项目文件</h3><p>chapter02 的 index.html 是静态页面入口。chapter02_maven 包含 pom.xml 和 index.jsp。XML 标签正确嵌套、成对闭合，大小写一致，文档只有一个根元素。Maven 坐标 groupId、artifactId、version 分别标识组织、项目和版本。</p><pre>src/main/java        Java 源文件，如 HelloServlet.java
+src/main/resources   配置文件，如 druid.properties
+src/main/webapp      页面、图片及 WEB-INF
+WEB-INF/web.xml      部署描述文件，可配置映射等
+target               Maven 构建结果
+</pre><p>动手顺序：解压 → 在 IDE 打开含 pom.xml 的目录并加载依赖 → 选择 JDK 和匹配的 Tomcat → 部署应用并记下端口与应用路径 → 启动后访问映射。课堂代码导入 jakarta.servlet，选支持该命名空间的容器，如 Tomcat 10 系列。避免混用旧 javax.servlet 包。</p><h3>HTTP 交互简答</h3><p>浏览器解析 URL，必要时解析域名，建立或复用连接。浏览器发请求，服务器定位资源并处理，返回状态、响应头和内容。浏览器按内容类型解析页面，可能为图片等继续发请求。HTTP 无状态，需要会话标识等信息关联多次请求。</p><pre>POST /shop/login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 13
 
+username=lisi
+</pre><p>首行依次是方法、目标、协议版本。接着是请求头。空行后是请求体，上例正文为 13 个 ASCII 字节。响应首行是版本、状态码、原因短语，如 HTTP/1.1 200 OK，后接响应头、空行和可选响应体。</p><table><tr><th>方法</th><th>任务</th><th>注意点</th></tr><tr><td>GET</td><td>搜索、分页、查询</td><td>表单参数通常在 URL，易收藏，别放敏感信息</td></tr><tr><td>POST</td><td>提交表单、新建记录</td><td>表单数据通常在请求体，也可有查询串。POST 本身不加密，传输保护用 HTTPS</td></tr><tr><td>PUT / DELETE</td><td>替换 / 删除资源</td><td>根据操作意图判断</td></tr><tr><td>HEAD</td><td>获取响应头</td><td>没有响应体</td></tr></table><h3>按状态码查错</h3><table><tr><th>类别</th><th>常见码</th><th>先检查</th></tr><tr><td>2xx</td><td>200 成功，201 已创建，204 无内容</td><td>页面空白时看是否写了响应体</td></tr><tr><td>3xx</td><td>301 永久，302 临时，304 未修改</td><td>Location 或缓存条件，304 使用缓存</td></tr><tr><td>4xx</td><td>400 请求有误，401 缺少有效认证，403 拒绝访问</td><td>参数、登录状态和权限</td></tr><tr><td>4xx</td><td>404 找不到，405 方法不允许</td><td>应用路径、映射、GET 或 POST</td></tr><tr><td>5xx</td><td>500 内部错误，503 服务不可用</td><td>看服务器日志定位异常行</td></tr></table><details><summary>地址栏直接访问只实现 doPost 的 Servlet，映射正确却失败，为什么？</summary>地址栏通常发 GET。缺少相应实现，典型结果是 405。用 method=&quot;post&quot; 的表单测试。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s2"><h2>03 Servlet 请求与响应</h2><small>课件 9–28 入门 · 29–33 生命周期 · 34–50 Config 与 Context · 51–64 请求 · 65–74 响应 · 75–87 跳转</small><h3>照着写第一个 Servlet</h3><small>改编自 HelloServlet.java。原项目已有 /hello 时不要重复注册。</small><pre>import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet(urlPatterns = &quot;/hello&quot;)
+public class HelloServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse resp) throws IOException {
+        resp.setContentType(&quot;text/plain;charset=UTF-8&quot;);
+        String name = req.getParameter(&quot;name&quot;);
+        if (name == null || name.trim().isEmpty()) {
+            name = &quot;同学&quot;;
+        }
+        resp.getWriter().println(&quot;你好，&quot; + name);
+    }
+}
+</pre><p>访问 /chapter03/hello?name=Lin，若应用路径为 /chapter03，页面显示“你好，Lin”。不传 name 则显示“你好，同学”。两个竖线表示或者，左边为真时跳过右边，因此 null 不会执行 trim()。</p><p>@WebServlet(&quot;/hello&quot;) 是简写。多路径可写 urlPatterns={&quot;/hello&quot;,&quot;/hi&quot;}。name 指定名称，loadOnStartup 非负表示启动时加载，数字小的优先。也可在 web.xml 里用 servlet 与 servlet-mapping 通过同一 servlet-name 关联。</p><table><tr><th>映射</th><th>例子</th><th>匹配优先顺序</th></tr><tr><td>精确</td><td>/hello</td><td>完全一致</td></tr><tr><td>路径</td><td>/user/*</td><td>如 /user/list，选最长匹配</td></tr><tr><td>扩展名</td><td>*.do</td><td>如 /save.do</td></tr><tr><td>默认</td><td>/</td><td>前面都未匹配时使用。/* 属于路径匹配</td></tr></table><h3>生命周期与共享</h3><small>对照 LifeCycleServlet、ConfigServlet、ContextServlet01 和 ContextServlet02</small><p>容器加载类并创建实例 → init() 初始化一次 → 每次请求调用 service()，HttpServlet 按方法分派到 doGet、doPost 等 → 正常移出服务前调用 destroy() 清理。通常首次请求才创建。多个请求可能同时使用同一实例，不能用实例字段保存每个用户的姓名。</p><table><tr><th>对象</th><th>有效范围</th><th>用法</th></tr><tr><td>ServletConfig</td><td>单个 Servlet 配置</td><td>用 getInitParameter 读初始化参数</td></tr><tr><td>ServletContext</td><td>整个应用共享</td><td>getServletContext().setAttribute(&quot;site&quot;,&quot;衣橱&quot;)</td></tr><tr><td>HttpServletRequest</td><td>一次请求，含内部转发</td><td>错误提示、本次查询结果</td></tr><tr><td>HttpSession</td><td>同一会话多次请求</td><td>用户信息、购物车</td></tr></table><p>同一域用 setAttribute 写、getAttribute 读、removeAttribute 删。getAttribute 返回 Object，按实际类型转换。全站计数还要保证并发更新正确。</p><h3>请求参数和属性</h3><small>对照 RequestServlet01～03。表单 POST 在首次读取参数前设置请求编码。</small><pre>req.setCharacterEncoding(&quot;UTF-8&quot;);
+String username = req.getParameter(&quot;username&quot;);
+String[] sports = req.getParameterValues(&quot;sports&quot;);
+req.setAttribute(&quot;count&quot;, sports == null ? 0 : sports.length);
+Integer count = (Integer) req.getAttribute(&quot;count&quot;);
+</pre><p>条件 ? 真值 : 假值 是三元表达式。未勾选保存 0，否则保存数组长度。getParameterNames() 枚举参数名，getParameterMap() 得到名字到字符串数组的映射。</p><table><tr><th>信息</th><th>方法</th><th>结果</th></tr><tr><td>方法和路径</td><td>getMethod()、getRequestURI()</td><td>GET、/chapter03/hello</td></tr><tr><td>URL 和查询串</td><td>getRequestURL()、getQueryString()</td><td>前者不含查询串，后者如 name=Lin</td></tr><tr><td>请求头</td><td>getHeader(&quot;User-Agent&quot;)</td><td>客户端提供的头信息</td></tr><tr><td>外部参数</td><td>getParameter(&quot;age&quot;)</td><td>String，缺少时为 null</td></tr><tr><td>服务器保存的对象</td><td>getAttribute(&quot;age&quot;)</td><td>Object，可以是 Integer 等类型</td></tr></table><h3>发送响应的两种方法</h3><small>对照 ResponseServlet01、ResponseServlet02</small><pre>// 方案一：字符流
+resp.setContentType(&quot;text/html;charset=UTF-8&quot;);
+resp.getWriter().write(&quot;&lt;h1&gt;欢迎&lt;/h1&gt;&quot;);
+
+// 方案二：另一条响应，假设已有 byte[] data
+resp.setContentType(&quot;image/png&quot;);
+resp.getOutputStream().write(data);
+</pre><p>一次响应只选一种流。先设类型和编码，再获取 Writer。setStatus 设置状态，setHeader 设置或覆盖响应头，addHeader 追加，sendError(404) 发送错误响应。</p><table><tr><th>MIME 类型</th><th>用途</th></tr><tr><td>text/plain、text/html、text/css、text/javascript</td><td>纯文本、网页、样式、脚本</td></tr><tr><td>image/jpeg、image/png、image/gif</td><td>JPEG、PNG、GIF 图片</td></tr><tr><td>audio/mpeg、audio/wav、video/mpeg、video/webm</td><td>音频与视频</td></tr><tr><td>application/json、application/pdf、application/octet-stream</td><td>JSON、PDF、通用二进制流</td></tr><tr><td>application/x-www-form-urlencoded、multipart/form-data</td><td>普通表单编码、文件上传表单</td></tr></table><h3>转发与重定向</h3><small>课堂 ForwardServlet01 → ForwardServlet02，另看 RedirectServlet。以下是方法片段，forward 需处理 ServletException 和 IOException。</small><pre>// /forwardservlet01
+req.setAttribute(&quot;username&quot;, &quot;lisi&quot;);
+req.getRequestDispatcher(&quot;/forwardservlet02&quot;).forward(req, resp);
+return;
+
+// 另一个类 /forwardservlet02
+String who = (String) req.getAttribute(&quot;username&quot;);
+</pre><p>第二个 Servlet 得到 lisi，地址栏仍是第一个路径。把转发换成下方写法，第二个 Servlet 拿到新请求，未重新设置的 username 属性为 null。</p><pre>resp.sendRedirect(req.getContextPath() + &quot;/forwardservlet02&quot;);
+return;
+</pre><table><tr><th>对比</th><th>forward</th><th>sendRedirect</th></tr><tr><td>谁继续执行</td><td>容器内部交给目标</td><td>浏览器收到通常为 302 的响应后访问 Location</td></tr><tr><td>次数与地址</td><td>一次，地址栏不变</td><td>通常两次，地址栏变化</td></tr><tr><td>request 属性</td><td>可读</td><td>新请求不会自动继承</td></tr><tr><td>路径</td><td>常用 / 从当前应用根开始，可到 WEB-INF 下的 JSP</td><td>开头的 / 从站点根开始，应用内常拼 getContextPath()，也可去外站</td></tr><tr><td>用途</td><td>校验失败带提示、查询后展示</td><td>提交成功跳列表，减少刷新重复提交</td></tr></table><aside>转发前别提交响应。跳转后写 return 避免后续业务继续执行。同一会话中重定向通常仍能读到 Session 属性。</aside><details><summary>同一实例接收 3 次 GET、2 次 POST，最后正常卸载，各执行几次？</summary>init 1 次，service 5 次，doGet 3 次，doPost 2 次，destroy 1 次。假定使用标准分派且两种方法均已实现。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s3"><h2>04 Cookie 与 Session</h2><small>课件 6–11 会话 · 12–28 Cookie · 29–46 Session。源码 CookieServlet01、CookieServlet02、DepositServlet、WithdrawServlet。</small><h3>为什么刷新网页还能认出你</h3><p>浏览器第一次访问，服务器可以在响应头发 Set-Cookie。浏览器保存后，在后续符合域名、路径等条件的请求中通过 Cookie 请求头带回。服务器从请求中读值。刚添加到响应的 Cookie 不会自动出现在当前请求里。</p><pre>首次响应    Set-Cookie: theme=dark; Max-Age=3600; Path=/
+下次请求    Cookie: theme=dark
+</pre><pre>Cookie c = new Cookie(&quot;theme&quot;, &quot;dark&quot;);
+c.setMaxAge(3600);       // 秒，1 小时
+c.setPath(&quot;/&quot;);
+resp.addCookie(c);
+
+// 后续请求
+Cookie[] all = req.getCookies();
+if (all != null) {
+    for (Cookie item : all) {
+        if (&quot;theme&quot;.equals(item.getName())) {
+            String theme = item.getValue();
+            System.out.println(theme);
+        }
+    }
+}
+</pre><p>正数表示保存秒数，负数表示会话级，0 表示删除。删除时用相同的名字、路径和域设置，设为 0，再通过响应发回。课堂 /cookie01 发送 cookie1 和 cookie2，可在浏览器开发者工具的网络面板对照连续两次请求。</p><h3>Session 如何工作</h3><p>调用 getSession() 获取已有会话，没有时创建。容器通常用 Set-Cookie 把 JSESSIONID 交给浏览器。浏览器下次带回 ID，容器据此找到服务器上的会话数据。Cookie 不可用时，容器可通过 encodeURL 等支持 URL 重写。</p><pre>HttpSession s = req.getSession();
+s.setAttribute(&quot;user&quot;, &quot;lisi&quot;);
+String user = (String) s.getAttribute(&quot;user&quot;);
+s.setMaxInactiveInterval(1800); // 最大空闲 30 分钟
+s.removeAttribute(&quot;user&quot;);     // 只移除一个属性
+s.invalidate();                // 整个会话失效
+</pre><p>只检查是否已登录时用 req.getSession(false)，没有会话会返回 null。关闭浏览器可能使会话 Cookie 丢失，服务器端 Session 不一定立即删除。它可在超时、主动失效等情况下结束。</p><table><tr><th>比较</th><th>Cookie</th><th>Session</th></tr><tr><td>数据位置</td><td>浏览器</td><td>服务器，浏览器通常持有 ID</td></tr><tr><td>内容</td><td>小量字符串，单个常见约 4KB 上限</td><td>可保存 Java 对象，消耗服务器资源</td></tr><tr><td>传输</td><td>符合条件时随请求发送</td><td>通常只传标识，具体属性留在服务器</td></tr><tr><td>例子</td><td>语言、主题</td><td>登录用户、购物车</td></tr><tr><td>注意</td><td>客户端可修改，不直接信任权限值</td><td>保护会话 ID，退出时主动失效</td></tr></table><h3>课堂代码推演：钱到底存在哪里</h3><small>下面压缩了 /deposit 的逻辑，假设 amount 是有效正数。教学示例用 double，不适合作为实际资金系统。</small><pre>double amount = Double.parseDouble(req.getParameter(&quot;amount&quot;));
+HttpSession session = req.getSession();
+Object old = session.getAttribute(&quot;balance&quot;);
+double balance = old == null ? amount : (double) old + amount;
+session.setAttribute(&quot;balance&quot;, balance);
+</pre><p>/withdraw 取出 Double，减去取款额，只有结果大于等于 0 才写回。按同一会话计算：</p><table><tr><th>请求</th><th>计算得到的局部值</th><th>Session 最终 balance</th></tr><tr><td>存 100</td><td>首次没有旧值，100</td><td>100</td></tr><tr><td>存 50</td><td>100 + 50 = 150</td><td>150</td></tr><tr><td>取 180</td><td>150 − 180 = −30</td><td>150，条件不成立</td></tr><tr><td>取 40</td><td>150 − 40 = 110</td><td>110</td></tr></table><details><summary>新会话直接取款为什么可能报错？</summary>balance 可能是 null，参与减法时自动拆箱会出现空指针异常。先检查是否存在余额，还要检查 amount 是否缺失、非数字或非正数。</details><details><summary>两个浏览器登录不同用户，能把当前用户存进 ServletContext 吗？</summary>不合适。它在整个应用中共享，后一次写入可能覆盖前一次，应使用会话域。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s4"><h2>05 JSP、EL 和 JSTL</h2><small>课件 8–26 语法 · 27–37 指令 · 38–50 隐式对象 · 51–65 动作 · 66–75 EL · 76–94 JSTL。示例按课件补写。</small><h3>JSP 运行在哪里</h3><p>容器将 JSP 翻译成 Servlet 源码并编译，执行时生成响应。首次访问或文件变更时可能需要翻译编译。HTML 是页面骨架，动态位置从服务器数据取值。</p><table><tr><th>写法</th><th>作用</th><th>容易错的地方</th></tr><tr><td>&lt;% int n = 2; %&gt;</td><td>脚本片段，在服务方法内执行</td><td>普通 Java 语句要分号</td></tr><tr><td>&lt;%! int twice(int x){return x*2;} %&gt;</td><td>声明成员或方法</td><td>实例字段可能由多个请求共享</td></tr><tr><td>&lt;%= twice(n) %&gt;</td><td>计算并输出 4</td><td>表达式末尾不写分号</td></tr><tr><td>&lt;%-- 备注 --%&gt;</td><td>JSP 注释</td><td>不发给浏览器；HTML 注释通常可在响应源码中看见</td></tr></table><h3>指令与动作</h3><pre>&lt;%@ page contentType=&quot;text/html;charset=UTF-8&quot; pageEncoding=&quot;UTF-8&quot; %&gt;
+&lt;%@ include file=&quot;header.jsp&quot; %&gt;
+&lt;%@ taglib prefix=&quot;c&quot; uri=&quot;http://java.sun.com/jsp/jstl/core&quot; %&gt;
+</pre><p>page 设置页面属性，还可用 import 导入类、errorPage 指定错误页。include 指令在翻译阶段合并源文件。taglib 引入标签库，c 是前缀。此处沿用课件第 36、78 页写法，项目需有匹配的 JSTL 依赖。</p><pre>&lt;jsp:include page=&quot;menu.jsp&quot;&gt;
+  &lt;jsp:param name=&quot;tab&quot; value=&quot;home&quot;/&gt;
+&lt;/jsp:include&gt;
+&lt;jsp:forward page=&quot;result.jsp&quot;/&gt;
+</pre><p>jsp:include 在请求时执行目标并包含输出，返回后本页可继续。jsp:forward 把请求转给目标，后面不再正常输出。两种动作可用 jsp:param 附加参数。上面展示语法，实际转发应在响应提交前执行。</p><pre>&lt;jsp:useBean id=&quot;u&quot; class=&quot;demo.User&quot; scope=&quot;request&quot;/&gt;
+&lt;jsp:setProperty name=&quot;u&quot; property=&quot;name&quot; value=&quot;Lin&quot;/&gt;
+&lt;jsp:getProperty name=&quot;u&quot; property=&quot;name&quot;/&gt;
+</pre><p>假定有公有类 demo.User、无参构造器及 getName/setName。useBean 在指定域找对象，没有时可创建。后两行调用 setter 写入、通过 getter 输出 Lin。</p><h3>九个隐式对象与四个作用域</h3><table><tr><th>对象</th><th>用途</th></tr><tr><td>pageContext</td><td>页面上下文，管理页面域，还能访问其他域</td></tr><tr><td>request</td><td>当前请求，读参数及请求属性</td></tr><tr><td>session</td><td>当前会话，页面启用会话时可用</td></tr><tr><td>application</td><td>ServletContext，整个应用共享</td></tr><tr><td>response</td><td>设置响应头或跳转</td></tr><tr><td>out</td><td>JspWriter，向页面写内容</td></tr><tr><td>config</td><td>当前 JSP 对应的 ServletConfig</td></tr><tr><td>page</td><td>当前 JSP 对应的 Servlet 实例</td></tr><tr><td>exception</td><td>错误页中的异常，需 isErrorPage=&quot;true&quot;</td></tr></table><aside>四个域由小到大是 page、request、session、application。默认 EL 查找普通属性时依次查找，找到就停。页面域由 pageContext 管理，page 对象本身指当前实例。</aside><h3>EL 读值题</h3><table><tr><th>表达式</th><th>含义</th></tr><tr><td>${username}</td><td>按四域顺序找名为 username 的属性</td></tr><tr><td>${param.username}</td><td>请求参数，类似 getParameter</td></tr><tr><td>${paramValues.sports[0]}</td><td>第一个 sports 参数，数组下标从 0 开始</td></tr><tr><td>${sessionScope.user.name}</td><td>会话中的 user 的 name 属性，JavaBean 通常调用 getName()</td></tr><tr><td>${requestScope.list[1]}</td><td>请求域列表第二项</td></tr><tr><td>${empty list}</td><td>是否为 null、空字符串、空数组或空集合等</td></tr><tr><td>${score ge 60 and score le 100}</td><td>大于等于 60 且小于等于 100</td></tr></table><p>eq、ne、gt、lt 分别表示等于、不等于、大于、小于。and、or、not 表示且、或、非。访问带特殊字符的键可以写 ${requestScope[&#x27;user-name&#x27;]}。</p><h3>JSTL 核心标签连起来写</h3><small>先引入上面的 taglib。假设 Servlet 在 request 域保存 names 列表，内容为 Lin、Li。</small><pre>&lt;c:set var=&quot;title&quot; value=&quot;名单&quot; scope=&quot;request&quot;/&gt;
+&lt;c:out value=&quot;${title}&quot;/&gt;
+&lt;c:if test=&quot;${empty names}&quot;&gt;暂无记录&lt;/c:if&gt;
+&lt;c:forEach items=&quot;${names}&quot; var=&quot;n&quot; varStatus=&quot;st&quot;&gt;
+  &lt;p&gt;${st.count}. &lt;c:out value=&quot;${n}&quot;/&gt;&lt;/p&gt;
+&lt;/c:forEach&gt;
+&lt;c:remove var=&quot;title&quot; scope=&quot;request&quot;/&gt;
+</pre><p>输出“名单”，下面两行分别为 1. Lin 和 2. Li。items 是集合，var 是当前元素，st.index 从 0 起，st.count 从 1 起。c:out 默认转义 XML 特殊字符，适合在 HTML 文本中显示用户数据。remove 不会撤回已经输出的内容。</p><pre>&lt;c:choose&gt;
+  &lt;c:when test=&quot;${score ge 90}&quot;&gt;优秀&lt;/c:when&gt;
+  &lt;c:when test=&quot;${score ge 60}&quot;&gt;及格&lt;/c:when&gt;
+  &lt;c:otherwise&gt;未及格&lt;/c:otherwise&gt;
+&lt;/c:choose&gt;
+</pre><p>按顺序执行首个满足条件的分支。若先判断 60，95 也会进入“及格”。c:if 没有配套的 c:else。数值循环可写 &lt;c:forEach begin=&quot;1&quot; end=&quot;5&quot; step=&quot;2&quot; var=&quot;i&quot;&gt;${i}&lt;/c:forEach&gt;，输出 135。</p><details><summary>参数 username=A，请求属性 username=B，会话属性 username=C，页面域没有。三个表达式 ${username}、${param.username}、${sessionScope.username} 输出什么？</summary>依次是 B、A、C。参数和属性是两套数据。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s5"><h2>06 过滤器与监听器</h2><small>课件 7–12 原理 · 13–21 映射 · 22–36 实现与 FilterConfig · 37–57 监听器 · 58–71 上传下载。以下按课件补写。</small><h3>Filter 在目标前后执行</h3><p>浏览器请求进入容器，容器找到匹配的过滤器链。过滤器可先设置编码、检查条件，再决定是否放行。链返回时还可记录耗时。容器初始化实例时调 init，匹配请求经过时调 doFilter，正常销毁前调 destroy。</p><pre>import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
+import java.io.IOException;
+
+@WebFilter(&quot;/*&quot;)
+public class EncodingFilter implements Filter {
+    public void doFilter(ServletRequest req, ServletResponse resp,
+                         FilterChain chain)
+            throws IOException, ServletException {
+        req.setCharacterEncoding(&quot;UTF-8&quot;);
+        System.out.println(&quot;进入&quot;);
+        chain.doFilter(req, resp);
+        System.out.println(&quot;返回&quot;);
+    }
+}
+</pre><p>/*，表示匹配所有路径。/admin/* 只匹配指定路径范围，*.jsp 按后缀。也可以按 servletNames 匹配，课堂 AccessFilter 就使用这一方式。FilterConfig 可在 init 中读取过滤器配置。</p><aside>若链顺序为 A、B，且都在放行前后打印，正常顺序是 A前 → B前 → 目标 → B后 → A后。B 直接 return 时，目标和 B 后续代码不执行，A 仍会从调用处返回。</aside><h3>登录检查怎么写</h3><small>放在只匹配 /private/* 的过滤器 doFilter 内，登录页位于保护范围外。补充导入 jakarta.servlet.http.*。</small><pre>HttpServletRequest r = (HttpServletRequest) req;
+HttpServletResponse p = (HttpServletResponse) resp;
+HttpSession s = r.getSession(false);
+if (s == null || s.getAttribute(&quot;user&quot;) == null) {
+    p.sendRedirect(r.getContextPath() + &quot;/login.jsp&quot;);
+    return;
+}
+chain.doFilter(req, resp);
+</pre><p>先判断 s 是否为空，再读属性。若连登录页也被同样拦截，可能循环重定向。通过校验要放行一次，未通过时跳转并结束。</p><h3>Listener 等事件发生</h3><p>监听器注册后，容器在对象创建、销毁或属性发生变化时调用对应方法。它不负责调用 chain 放行。想统计会话创建可监听 Session，想统一设请求编码选 Filter。</p><table><tr><th>监听对象</th><th>生命周期接口</th><th>属性变化接口</th></tr><tr><td>应用</td><td>ServletContextListener</td><td>ServletContextAttributeListener</td></tr><tr><td>会话</td><td>HttpSessionListener</td><td>HttpSessionAttributeListener</td></tr><tr><td>请求</td><td>ServletRequestListener</td><td>ServletRequestAttributeListener</td></tr></table><pre>@WebListener
+public class AppListener implements ServletContextListener {
+    public void contextInitialized(ServletContextEvent e) {
+        e.getServletContext().setAttribute(&quot;site&quot;, &quot;网上衣橱&quot;);
+    }
+    public void contextDestroyed(ServletContextEvent e) {
+        System.out.println(&quot;应用关闭&quot;);
+    }
+}
+</pre><p>该片段需导入 jakarta.servlet.* 和 jakarta.servlet.annotation.WebListener。属性监听常见回调为 attributeAdded、attributeRemoved、attributeReplaced。会话数不能直接当作已登录人数，一个匿名访客也可能有会话。</p><h3>补充：文件上传下载</h3><p>上传表单要 method=&quot;post&quot; 和 enctype=&quot;multipart/form-data&quot;，文件控件用 type=&quot;file&quot;、name=&quot;photo&quot;。Servlet 使用 @MultipartConfig 后可通过 req.getPart(&quot;photo&quot;) 取 Part。下载常设置 Content-Disposition 为 attachment，使用字节流输出。</p><details><summary>过滤器打印了“进入”和“返回”，目标没执行，先检查什么？</summary>先看是否漏写 chain.doFilter，若已调用，检查后续过滤器是否提前返回。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s6"><h2>09 JDBC 数据库编程</h2><small>课件 6–10 原理 · 11–31 API · 32–39 编程 · 40–49 连接池 · 50–59 DbUtils。源码 TestJDBC、TestJDBC2、Space、TestDruid、TestDbUtils。</small><h3>先认识表和 SQL</h3><p>数据库中的表像一张有列名的表格，一行是一条记录。课堂 t_space 读取 id、name、type、launchtime。下面是为练习虚构的两行。</p><table><tr><th>id</th><th>name</th><th>type</th><th>launchtime</th></tr><tr><td>1</td><td>甲号</td><td>A</td><td>2020-01-01</td></tr><tr><td>2</td><td>乙号</td><td>B</td><td>2021-03-02</td></tr></table><pre>SELECT id, name FROM t_space WHERE id = 2;
+</pre><p>SELECT 后选列，FROM 后选表，WHERE 后筛行，结果只有 2 和乙号。星号代表全部列。INSERT 新增、UPDATE 修改、DELETE 删除，修改或删除前先核对 WHERE 范围。</p><h3>JDBC 原理简答</h3><p>JDBC 是 Java 访问数据库的一套标准 API。应用调用接口，数据库厂商的驱动负责与具体数据库通信。流程是加载驱动 → 获取连接 → 创建语句对象 → 执行 SQL → 处理结果 → 释放资源。</p><table><tr><th>对象</th><th>职责</th><th>核心方法</th></tr><tr><td>DriverManager 类</td><td>通过驱动取得连接</td><td>getConnection(url,user,password)</td></tr><tr><td>Connection 接口</td><td>代表一次数据库连接</td><td>createStatement、prepareStatement、commit、rollback</td></tr><tr><td>Statement 接口</td><td>执行固定 SQL</td><td>executeQuery(sql)、executeUpdate(sql)</td></tr><tr><td>PreparedStatement 接口</td><td>带占位符的预编译语句</td><td>setInt、setString，执行时不再传 SQL</td></tr><tr><td>ResultSet 接口</td><td>逐行读取查询结果</td><td>next、getInt、getString、getDate</td></tr><tr><td>DataSource 接口</td><td>提供连接，可由连接池实现</td><td>getConnection()</td></tr></table><h3>读懂老师的查询</h3><small>根据 TestJDBC、TestJDBC2 改写。假设已导入 java.sql.*，方法接收连接参数，不包含课堂密码。</small><pre>static void list(String url, String user, String password)
+        throws SQLException, ClassNotFoundException {
+    Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);
+    try (Connection conn = DriverManager.getConnection(url, user, password);
+         Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(&quot;SELECT * FROM t_space&quot;)) {
+        while (rs.next()) {
+            int id = rs.getInt(&quot;id&quot;);
+            String name = rs.getString(&quot;name&quot;);
+            String type = rs.getString(&quot;type&quot;);
+            java.sql.Date date = rs.getDate(&quot;launchtime&quot;);
+            System.out.println(id + &quot; &quot; + name + &quot; &quot; + type + &quot; &quot; + date);
+        }
+    }
+}
+</pre><p>① 加载 MySQL 驱动。现代 JDBC 驱动常可自动注册，考试按课堂流程掌握显式写法。URL 形如 jdbc:mysql://localhost:3306/库名，需有对应驱动依赖、数据库和表。</p><p>② conn 是连接，stmt 负责提交 SQL，rs 保存查询结果的访问位置。try 括号管理资源，退出时按 rs → stmt → conn 逆序关闭，异常时也会清理。</p><p>③ 游标起初在第一行之前。第一次 next() 为真才可读第一行。两行数据的 next() 依次为真、真、假。if 只处理首行，while 才遍历全部。列号从 1 开始，列名更容易读。</p><h3>把外部参数放进 SQL</h3><small>以下为补充练习，假设 conn 已建立，方法处理 SQLException。问号表示一个值，参数从 1 编号。</small><pre>String sql = &quot;SELECT name FROM t_space WHERE id = ?&quot;;
+try (PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setInt(1, 2);
+    try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) {
+            System.out.println(rs.getString(&quot;name&quot;));
+        } else {
+            System.out.println(&quot;查无记录&quot;);
+        }
+    }
+}
+</pre><p>第一个 1 表示第一个问号，2 是要查的 id。结果是乙号。使用参数绑定让输入作为数据传入。问号外不要再加引号。</p><pre>String sql = &quot;UPDATE t_space SET type = ? WHERE id = ?&quot;;
+try (PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setString(1, &quot;C&quot;);
+    ps.setInt(2, 2);
+    int rows = ps.executeUpdate();
+    System.out.println(rows);
+}
+</pre><p>假设 id 唯一且第 2 行原为 B，更新后为 C，影响 1 行。executeQuery 返回 ResultSet，executeUpdate 返回影响行数 int。多条操作要一起成功时可在同一连接关闭自动提交，成功 commit，失败 rollback。</p><h3>连接池与工具类</h3><p>Druid 可复用数据库连接，减少反复创建连接的开销。连接池中的连接调用 close 通常表示归还，仍要及时调用。TestDruid 可对照 druid.properties 阅读。</p><p>DbUtils 的 QueryRunner 负责 query 或 update，ResultSetHandler 决定怎样把结果转成对象。例如 BeanHandler 取一条映射到 JavaBean，BeanListHandler 用于多条记录。列名要能对应属性，必要时在 SQL 中起别名。</p><details><summary>查询命中 5 行，完整 while 循环体执行几次，next 调几次？</summary>循环体 5 次，next 6 次，最后一次返回 false。空结果也会调用一次 next。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s7"><h2>串讲 从输入编号到显示结果</h2><small>原创综合练习，将第 3、5、9 章连起来。以下为分文件片段，假定已配置 DataSource ds，表结构同上一章，项目已引入 JSTL。</small><h3>题目</h3><p>用户输入编号。缺少编号或不是整数，页面显示“请输入整数”。查不到显示“没有记录”，查到显示名称。先在纸上写出表单 name、Servlet 映射、SQL 占位符和 JSP 属性名。</p><h3>第一步　入口 index.jsp</h3><pre>&lt;form action=&quot;${pageContext.request.contextPath}/space&quot; method=&quot;get&quot;&gt;
+  编号 &lt;input name=&quot;id&quot;&gt;
+  &lt;button&gt;查询&lt;/button&gt;
+&lt;/form&gt;
+</pre><h3>第二步　映射 /space 的 doGet 方法体</h3><small>方法声明抛出 ServletException 和 IOException。ds 是事先初始化的数据源字段，需导入 java.sql.*。</small><pre>String msg;
+try {
+    int id = Integer.parseInt(req.getParameter(&quot;id&quot;));
+    String sql = &quot;SELECT name FROM t_space WHERE id = ?&quot;;
+    try (Connection c = ds.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+        ps.setInt(1, id);
+        try (ResultSet rs = ps.executeQuery()) {
+            msg = rs.next() ? rs.getString(&quot;name&quot;) : &quot;没有记录&quot;;
+        }
+    }
+} catch (NumberFormatException ex) {
+    msg = &quot;请输入整数&quot;;
+} catch (SQLException ex) {
+    throw new ServletException(ex);
+}
+req.setAttribute(&quot;result&quot;, msg);
+req.getRequestDispatcher(&quot;/WEB-INF/result.jsp&quot;).forward(req, resp);
+</pre><h3>第三步　WEB-INF/result.jsp</h3><pre>&lt;%@ page contentType=&quot;text/html;charset=UTF-8&quot; pageEncoding=&quot;UTF-8&quot; %&gt;
+&lt;%@ taglib prefix=&quot;c&quot; uri=&quot;http://java.sun.com/jsp/jstl/core&quot; %&gt;
+&lt;p&gt;查询结果：&lt;c:out value=&quot;${requestScope.result}&quot;/&gt;&lt;/p&gt;
+</pre><table><tr><th>测试输入</th><th>经过哪条路线</th><th>显示</th></tr><tr><td>2</td><td>解析成功 → 绑定参数 → next 为真</td><td>乙号</td></tr><tr><td>99</td><td>解析成功 → next 为假</td><td>没有记录</td></tr><tr><td>abc 或缺少参数</td><td>解析异常 → 不查数据库</td><td>请输入整数</td></tr></table><aside>检查四处是否配对：action 与映射、name 与 getParameter、问号与 setInt、setAttribute 与 EL。若改成重定向，原请求属性会丢失，而且浏览器无法直接访问 WEB-INF 下的 JSP。</aside><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s8"><h2>补充 07、08、10、11 章</h2><small>以下章节未在老师复习要点中单列。先掌握主线，再结合项目阅读。</small><h3>07 Vue.js 如何把数据显示出来</h3><p>打开 chapter07 的 App.vue 和 TestVue01～18。先找 template 中页面显示什么，再看 script setup 中变量和函数。响应式变量变化后，Vue 会更新相关显示。</p><pre>&lt;script setup&gt;
+import { ref } from &#x27;vue&#x27;
+const keyword = ref(&#x27;&#x27;)
+const names = ref([&#x27;Lin&#x27;, &#x27;Li&#x27;])
+function clearInput() { keyword.value = &#x27;&#x27; }
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;input v-model=&quot;keyword&quot;&gt;
+  &lt;button @click=&quot;clearInput&quot;&gt;清空&lt;/button&gt;
+  &lt;p v-if=&quot;keyword&quot;&gt;正在查找 {{ keyword }}&lt;/p&gt;
+  &lt;p v-for=&quot;n in names&quot; :key=&quot;n&quot;&gt;{{ n }}&lt;/p&gt;
+&lt;/template&gt;
+</pre><p>v-model 双向绑定，@click 是 v-on:click 的缩写，:key 是 v-bind:key。v-if 决定是否创建节点，v-show 主要改变显示样式，v-for 遍历。输入 Lin 会出现“正在查找 Lin”，点击清空后该提示消失。此例名单始终显示，尚未实现过滤。</p><h3>08 异步请求与 JSON</h3><small>课件 6–11 Ajax、12 起 JSON。对照 axios.html、AxiosServlet、UserServlet、User。</small><p>Ajax 能在页面不整体刷新的情况下发请求、收到结果后局部更新。JSON 是文本格式，对象用花括号、数组用方括号，键和字符串用双引号。JSON.parse 将文本转为 JS 值，JSON.stringify 反向转换。</p><pre>{&quot;id&quot;:2,&quot;name&quot;:&quot;Lin&quot;,&quot;sports&quot;:[&quot;run&quot;,&quot;swim&quot;]}
+</pre><p>假设把这段解析成对象 u，u.sports[1] 是 swim。课堂 /axiosServlet 用 getParameter(&quot;id&quot;)，以下示例在应用根目录页面且已加载 Axios 时使用。</p><pre>axios.get(&#x27;axiosServlet&#x27;, {params: {id: 2}})
+  .then(res =&gt; console.log(res.data))
+  .catch(err =&gt; console.log(err.message))
+</pre><p>params 会形成查询串。若 POST 发送 application/json，Servlet 通常要从请求体读取并解析 JSON，不能假设 getParameter 会自动解析 JSON 属性。响应发 JSON 时设 application/json。</p><h3>10 网上衣橱如何分层</h3><p>从 CartServlet、OrderServlet、UserServlet 等入口找业务方法。AccessFilter 按 Servlet 名称匹配并读取 token 请求头。追踪用户查询时，可从 UserServlet 找到 UserService.getUserByParam，再看 UserDao 的数据库操作。</p><table><tr><th>层次</th><th>解决的问题</th><th>示例</th></tr><tr><td>页面</td><td>用户点了什么，结果怎么显示</td><td>商品列表、购物车</td></tr><tr><td>Filter</td><td>请求到目标前要做哪些检查</td><td>AccessFilter</td></tr><tr><td>Servlet</td><td>收参数，调用业务，写响应</td><td>ClothesServlet、CartServlet</td></tr><tr><td>Service</td><td>业务规则怎样组合</td><td>UserService</td></tr><tr><td>DAO</td><td>怎样查表和更新</td><td>UserDao、OrderDao</td></tr><tr><td>实体对象</td><td>数据用什么结构传递</td><td>User、Clothes、Cart、Order</td></tr></table><h3>11 Spring 与 MyBatis</h3><p>Spring 的 IoC 指由容器管理对象创建和依赖关系。DI 指把需要的对象提供给使用者。课堂 Spring 项目从 AutowiredTest 找 UserService，再看 @Autowired 注入的 UserDao。理解 saveUser 调用时谁提供了依赖。</p><p>MyBatis 处理 Java 方法与 SQL、结果对象之间的映射。从 Test 看怎样取得 UserMapper，再看接口方法、映射配置和返回的 User、Order。与手写 JDBC 对照，原先反复写的参数绑定和结果读取可由框架按配置完成。</p><details><summary>Vue 的 {{ name }} 和 JSP 的 ${name} 在哪里求值？</summary>Vue 模板通常在浏览器端处理，本课 JSP EL 在服务器端生成响应时求值。查看浏览器收到的内容可以区分。</details><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s9"><h2>模拟自测 先做再展开答案</h2><small>原创练习，题型参照老师的复习要点，非原题。建议限时 30 分钟，先在纸上独立作答。</small><h3>选择与判断</h3><details><summary>01　浏览器收到了 302，要去哪里看新地址？A Host　B Location　C Cookie　D Content-Type</summary>B。Location 表示重定向的目标位置。</details><details><summary>02　所有访客共享的站点名称用哪个域？A page　B request　C session　D application</summary>D。application 对应 ServletContext。</details><details><summary>03　哪个方法拿到复选框全部选项？A getAttribute　B getParameter　C getParameterValues</summary>C。返回 String[]，未提交时可能是 null。</details><details><summary>04　JDBC 删除记录应选哪个？A executeQuery　B executeUpdate　C next</summary>B。返回受影响的行数。</details><details><summary>05　判断：每次访问 Servlet 都会重新 init。</summary>错。每个实例正常初始化一次，每次请求调用 service。</details><details><summary>06　判断：POST 的表单数据不会出现在地址栏，所以传输时自动加密。</summary>错。请求体也需要 HTTPS 保护，且 POST 也可以带查询串。</details><details><summary>07　判断：先 getWriter 写文字，再 getOutputStream 输出图片是可行的。</summary>错。同一响应不能混用两种输出方式。</details><details><summary>08　判断：关闭浏览器一定让服务器立即执行 session.invalidate()。</summary>错。客户端标识与服务器会话的生命周期不同。</details><details><summary>09　判断：JSP 声明中的实例变量为每次请求独有。</summary>错。声明会生成类成员，多个请求可能共享实例。</details><details><summary>10　判断：监听器必须调用 chain.doFilter 才能让目标执行。</summary>错。过滤器负责放行，监听器响应事件。</details><h3>填空与简答</h3><details><summary>11　设置 Cookie 保留两天，用 c.____(____)，再调用 resp.____(c)。</summary>setMaxAge、172800、addCookie。2 × 24 × 60 × 60。</details><details><summary>12　写出 JSP 三种指令、三个常用动作及四个作用域。</summary>page、include、taglib。动作举例 jsp:include、jsp:forward、jsp:useBean。域为 page、request、session、application。</details><details><summary>13　为什么登录失败常转发，而成功后常重定向？</summary>失败时可把提示放在 request 交给 JSP，地址不变。成功后将登录信息保存在会话中，让浏览器重新访问首页，刷新首页不会再次提交原表单。</details><details><summary>14　解释 Cookie 和 Session 如何配合，至少说出四步。</summary>获取或创建会话 → 响应发含会话 ID 的 Cookie → 浏览器保存并在后续匹配请求带回 → 容器按 ID 找到会话并读取属性。</details><details><summary>15　两条记录，代码先调用一次 rs.next()，再 while(rs.next()) 打印，打印几行？</summary>仅第二行。第一次调用已移到第一行，进入循环条件时又前进一次。</details><details><summary>16　过滤器 A、B 依次进入，B 直接 return。A 在调用链前后都打印，B 只打印进入。顺序是什么？</summary>A进入、B进入、A返回。目标不执行。</details><h3>编程一　把表单参数转为请求属性</h3><p>题目：读取 username，缺失或全空白时显示“姓名不能为空”，否则显示去掉首尾空白的用户名。要求转发给 /show.jsp 并用 JSTL 安全输出文本。先遮住下面的参考代码。</p><pre>req.setCharacterEncoding(&quot;UTF-8&quot;);
+String name = req.getParameter(&quot;username&quot;);
+String msg = (name == null || name.trim().isEmpty())
+        ? &quot;姓名不能为空&quot; : name.trim();
+req.setAttribute(&quot;msg&quot;, msg);
+req.getRequestDispatcher(&quot;/show.jsp&quot;).forward(req, resp);
+
+// show.jsp 中已引入核心标签库时
+&lt;c:out value=&quot;${requestScope.msg}&quot;/&gt;
+</pre><p>评分自查：编码是否先设？参数名是否一致？是否先判断 null？转发后 JSP 是否按属性名读取？</p><h3>编程二　统计当前会话访问次数</h3><p>题目：第一次访问显示 1，刷新显示 2。另开独立会话应从 1 开始。下面按顺序访问演示。</p><pre>HttpSession s = req.getSession();
+Integer old = (Integer) s.getAttribute(&quot;visits&quot;);
+int now = old == null ? 1 : old + 1;
+s.setAttribute(&quot;visits&quot;, now);
+resp.setContentType(&quot;text/plain;charset=UTF-8&quot;);
+resp.getWriter().println(now);
+</pre><p>若用 request 保存，下一次请求就丢失。若用应用域，则不同访客会共享。</p><h3>编程三　按类型查询所有名称</h3><p>题目：连接 conn 已提供，按 type 参数查 t_space 中所有匹配的 name。假定参数已校验，方法处理 SQLException。</p><pre>String sql = &quot;SELECT name FROM t_space WHERE type = ?&quot;;
+try (PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setString(1, req.getParameter(&quot;type&quot;));
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getString(&quot;name&quot;));
+        }
+    }
+}
+</pre><p>检查：参数位置从 1 开始，多行用 while，查询用 executeQuery。此片段打印到控制台，外部提供的连接由调用方管理。</p><footer><a href="#list">返回目录 ↑</a></footer></section><section id="s10"><h2>考前速查与复习安排</h2><h3>先按题目动词定位</h3><table><tr><th>题目关键词</th><th>第一反应</th><th>课件页</th></tr><tr><td>浏览器访问过程、状态码</td><td>请求行、头、空行、体；响应行看状态</td><td>2 章 86–115</td></tr><tr><td>创建与调用</td><td>@WebServlet、init → service → destroy</td><td>3 章 22–33</td></tr><tr><td>共享、初始化参数</td><td>Context 全应用，Config 单个配置</td><td>3 章 34–50</td></tr><tr><td>读表单、复选框</td><td>getParameter、getParameterValues</td><td>3 章 60–64</td></tr><tr><td>输出、乱码、图片</td><td>先设类型编码，再选 Writer 或 OutputStream</td><td>3 章 65–74</td></tr><tr><td>保留请求属性</td><td>setAttribute + forward</td><td>3 章 75–87</td></tr><tr><td>多次访问、登录状态</td><td>Cookie 带 ID，Session 存属性</td><td>4 章 12–46</td></tr><tr><td>包含、转发、Bean</td><td>翻译期 include 指令与请求期动作</td><td>5 章 27–37、51–65</td></tr><tr><td>隐式对象、列表输出</td><td>九对象四域、EL、c:forEach</td><td>5 章 38–50、66–94</td></tr><tr><td>拦截、放行、监听事件</td><td>FilterChain、Listener</td><td>6 章 7–57</td></tr><tr><td>连接、查询、遍历</td><td>Connection → Statement → ResultSet</td><td>9 章 6–39</td></tr><tr><td>复用连接、映射对象</td><td>Druid、DbUtils</td><td>9 章 40–59</td></tr></table><h3>零基础三轮安排</h3><p>第一轮 60 分钟。读入门和第 2、3 章，用纸画出表单到 Servlet 的路线。能说清 name、映射、getParameter 和 getWriter 各管哪一步，再往下学。</p><p>第二轮 90 分钟。用 30 分钟重算 Session 余额，30 分钟读 JSP 的作用域和循环，30 分钟默写过滤器并推演 A、B 顺序。</p><p>第三轮 90 分钟。用 30 分钟默写 JDBC 六步，30 分钟重写综合题，最后 30 分钟自测。把错题对应的课件和代码文件找出来，确认自己能定位到原材料。</p><aside>只剩 20 分钟时，先默写转发与重定向、Cookie 与 Session 的对比，再写一遍表单取值、过滤器放行、JDBC 查询循环。最后检查参数名、作用域、下标、返回类型。</aside><footer><a href="#list">返回目录 ↑</a></footer></section></main><script>function answers(v){document.querySelectorAll('details').forEach(d=>d.open=v)}window.onbeforeprint=()=>answers(true)</script></html>

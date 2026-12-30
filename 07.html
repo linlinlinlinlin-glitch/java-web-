@@ -1,0 +1,344 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第7章 Vue.js</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#19334b;font:17px/1.85 "Microsoft YaHei",sans-serif;margin:0}main{max-width:940px;margin:auto;padding:16px}section,header{background:white;padding:clamp(16px,4vw,44px);border-radius:15px;margin:22px 0}header{background:#12344a;color:white}nav{margin:16px 0}header a{color:#9de8d8;display:inline-block;margin:4px 22px 3px 0}h1,h2,h3{line-height:1.4}h2{border-bottom:3px solid #008775;padding-bottom:12px}h3,summary{color:#007465;margin:26px 0 6px}small{color:#587183}p{margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e43;color:#e3f7ff;padding:17px;border-radius:9px;font:15px/1.65 Consolas,monospace}aside,details{background:#e9f7f3;padding:12px 16px;margin:15px 0;border-left:4px solid #158772}summary{cursor:pointer;margin:0;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:.94em;margin:16px 0}td,th{padding:8px;border:1px solid #cedde1;text-align:left;overflow-wrap:anywhere}th{background:#edf3f6}a{color:#067566}button{padding:9px;background:#def5ef;border:none;border-radius:6px;cursor:pointer}footer{text-align:right}section{overflow-wrap:anywhere}
+@media print{body,pre,header,header a{background:white;color:black;font-size:10.5pt}section{break-before:page}main,section,header{padding:0;margin:0}pre,details,tr,aside{break-inside:avoid}pre{border:1px solid #aaa;font-size:9pt}h3,h2{break-after:avoid}button,footer{display:none}}
+</style><main><style>img{max-width:100%;display:block;margin:10px auto}article{scroll-margin-top:66px;border-top:1px solid #b4ccd0;padding:16px 0}article p{white-space:pre-wrap}article:target{border-top:4px solid teal}form{position:sticky;top:0;background:#edf5f4;padding:8px;z-index:3}input{max-width:46%;padding:8px;border:1px solid #aac;border-radius:6px}div.tbl{overflow:auto}td{min-width:85px}td:last-child{min-width:175px}nav a{line-height:2}@media print{form{display:none}article{break-before:page}}</style><header><a href="index.html#list">← 目录与复习手册</a><h1>第7章 Vue.js</h1>共 131 页 · Ctrl + F 搜本章 · 点击图片放大</header><form action="search.html"><input name="q" placeholder="例如：请求转发" required> <button>搜索全部课件</button></form><form style="top:52px" onsubmit="location.hash='p'+Number(this.elements.page.value);return false"><a href="index.html#list">目录</a>　<input name="page" type="number" min="1" required max="131"> <button>跳页</button></form><section><article id="p1"><small>第7章　/　第 1 页</small><h3>第7章 Vue.js</h3><p>《Java Web程序设计任务教程（第3版）（AIGC版）》</p></article><article id="p2"><small>第7章　/　第 2 页</small><h3>学习目标/Target</h3><p>了解Vue简介，能够说出Vue的特性</p><p>熟悉Vue项目的执行过程，能够简述App.vue、main.js和index.html三个文件的作用以及它们之间的联系</p><p>掌握单文件组件，能够说出单文件组件的基本构成</p><p>熟悉Vue的开发环境，能够独立搭建Vue的开发环境</p></article><article id="p3"><small>第7章　/　第 3 页</small><h3>学习目标/Target</h3><p>掌握Vue项目的创建，能够独立创建Vue项目</p><p>掌握数据绑定，能够定义数据并获取数据显示到页面中</p><p>掌握ref()函数和reactive()函数的使用，能够使用ref()函数和reactive()函数定义响应式数据</p><p>掌握v-bind和v-model的使用，能够使用v-bind为元素属性动态绑定值，并且能够使用v-model在表单元素上实现双向数据绑定</p></article><article id="p4"><small>第7章　/　第 4 页</small><h3>学习目标/Target</h3><p>掌握v-if和v-show的使用，能够使用v-if和v-show显示和隐藏元素</p><p>掌握v-for的使用，能够使用v-for基于数组、对象或数字渲染列表</p><p>掌握组件的生命周期，能够使用生命周期钩子函数在特定时机执行特定的操作</p><p>掌握v-on的使用，能够使用v-on为目标元素绑定事件</p></article><article id="p5"><small>第7章　/　第 5 页</small><h3>学习目标/Target</h3><p>掌握组件传递数据，能够使用props实现父组件向子组件传递数据，以及使用自定义事件实现子组件向父组件传递数据</p><p>掌握Vue Router的安装与使用，能够安装Vue Router，并实现基本的路由功能</p><p>掌握路由传参，能够通过params传递动态路径参数、通过query传递查询参数、通过编程式路由实现跳转</p><p>掌握组件的注册与引用，能够注册全局组件和局部组件，并能够引用组件</p></article><article id="p6"><small>第7章　/　第 6 页</small><h3>章节概述/ Summary</h3><p>随着Web应用功能的日益丰富，前后端交互也变得越来越复杂。传统的JSP等服务端技术虽然强大，但在处理前端动态交互和用户体验方面存在一定的局限性。为了应对这一挑战，前后端分离的开发模式逐渐流行起来。在这种模式下，为了提高前端的开发效率，市面上出现了一些前端开发框架，其中，Vue.js（本书后续简称Vue）凭借其体积小、易上手、强大的响应式数据绑定特性成为最常用的前端开发框架之一，本章将围绕Vue的相关知识进行讲解。</p></article><article id="p7"><small>第7章　/　第 7 页</small><h3>目录/Contents</h3><p>01</p><p>02</p><p>Vue概述</p><p>Vue项目的创建和执行过程</p><p>03</p><p>Vue开发基础</p></article><article id="p8"><small>第7章　/　第 8 页</small><h3>目录/Contents</h3><p>04</p><p>05</p><p>Vue指令</p><p>组件</p><p>06</p><p>Vue路由</p></article><article id="p9"><small>第7章　/　第 9 页</small><h3>Vue概述</h3><p>7.1</p></article><article id="p10"><small>第7章　/　第 10 页</small><h3>7.1.1 Vue简介</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>了解Vue简介，能够说出Vue的特性</p></article><article id="p11"><small>第7章　/　第 11 页</small><h3>7.1.1 Vue简介</h3><p>Vue是一款用于构建用户界面的渐进式框架。其中，渐进式是指Vue采用自底向上的增量开发设计，它提供了轻量级的核心库，允许开发者在核心库的基础上根据实际需要逐步增加功能。Vue的特性如下。
+1.轻量级框架
+2.虚拟DOM
+3.MVVM模式
+4.双向数据绑定
+5.组件化
+6.指令
+7.插件化
+Vue目前主要有2个广泛使用的版本，分别是Vue 2和Vue 3。相较于Vue 2，Vue 3在性能方面有显著的提升，下面将基于Vue 3进行讲解。</p></article><article id="p12"><small>第7章　/　第 12 页</small><h3>7.1.2 Vue开发环境</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>熟悉Vue的开发环境，能够独立搭建Vue的开发环境</p></article><article id="p13"><small>第7章　/　第 13 页</small><h3>7.1.2 Vue开发环境</h3><p>想要开发Vue项目，需要先搭建Vue的开发环境。Vue开发环境所需要的关键组件包括Node.js和npm包管理工具，它们分别提供了JavaScript的运行环境和项目依赖的管理功能。此外，为了更快速地搭建Vue项目，还需要安装一个脚手架工具Vue CLI。下面对这些组件和工具进行介绍。</p></article><article id="p14"><small>第7章　/　第 14 页</small><h3>7.1.2 Vue开发环境</h3><p>1.Node.js
+Node.js是一个基于V8引擎的JavaScript运行环境，Vue项目开发过程中用到的一些工具和模块通常需要在Node.js环境下运行。下面讲解Node.js的安装步骤。</p><p>(1)下载Node.js安装包</p><p>可以在Node.js的官网中下载Node.js的安装包，也可以从本书配套的资源中进行获取。本书以Node v20.12.2版本为例讲解Node.js的安装。</p></article><article id="p15"><small>第7章　/　第 15 页</small><h3>7.1.2 Vue开发环境</h3><p>(2)安装Node.js</p><p>下载完Node.js的安装包后，会得到一个名称为node-v20.12.2-x64.msi的安装包文件。双击该文件，会弹出一个安装向导窗口。根据安装向导进行安装，安装过程中，除了安装路径根据个人需求修改，其他步骤全部使用默认值，直至安装完成。</p><a href="images/7-image4.png.png" target="_blank"><img loading="lazy" src="images/7-image4.png.png" alt="课件插图"></a></article><article id="p16"><small>第7章　/　第 16 页</small><h3>7.1.2 Vue开发环境</h3><p>(3)测试是否安装成功</p><p>安装完成后，测试Node.js是否安装成功。按下“Win+R”快捷键，在弹出的对话框中输入“cmd”后按 “Enter”键打开命令提示符窗口，在窗口中输入“node -v”命令，查看当前安装的Node.js版本。</p><a href="images/7-image5.png.png" target="_blank"><img loading="lazy" src="images/7-image5.png.png" alt="课件插图"></a></article><article id="p17"><small>第7章　/　第 17 页</small><h3>7.1.2 Vue开发环境</h3><p>2.npm包管理工具
+npm是常用的包管理工具之一，是Node.js默认的包管理工具，它可以安装代码包、以及共享、分发代码，还可以管理项目的依赖关系。在安装Node.js时会自动安装相应版本的npm，不需要单独安装。使用“npm -v”命令可以查看npm的版本。
+npm提供了快速操作包的命令，只需要执行简单的命令就可以很方便地对第三方包进行管理。npm中常用的命令如下。
+① npm install 包名：可以简写为“npm i 包名”，用于为项目安装指定名称的包。如果加上-g选项，则会把包安装为全局包，否则只安装到本项目中。
+② npm uninstall 包名：用于卸载指定名称的包。
+③ npm update 包名：用于更新指定名称的包。</p></article><article id="p18"><small>第7章　/　第 18 页</small><h3>7.1.2 Vue开发环境</h3><p>在使用npm安装第三方包时，下载速度可能会比较慢，这是因为提供包的服务器在国外。为了加快包的下载速度，建议将下载源切换成国内镜像服务器。为npm设置镜像地址的具体命令如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>npm config set registry https://registry.npmmirror.com/</p><p>在命令提示符窗口中执行上述命令后，可以通过”npm config get registry“命令验证镜像地址是否设置成功。</p></article><article id="p19"><small>第7章　/　第 19 页</small><h3>7.1.2 Vue开发环境</h3><p>3.Vue CLI
+Vue CLI是一个Vue的官方命令行工具，它提供了构建、开发和部署Vue应用的脚手架，用于快速、便捷地创建和管理Vue项目。
+通过npm可以全局安装Vue CLI，具体命令如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>npm install -g @vue/cli@5.0.8</p></article><article id="p20"><small>第7章　/　第 20 页</small><h3>7.1.2 Vue开发环境</h3><p>在命令提示符窗口中执行上述命令后，会自动安装5.0.8版本的Vue CLI。</p><a href="images/7-image7.png.png" target="_blank"><img loading="lazy" src="images/7-image7.png.png" alt="课件插图"></a></article><article id="p21"><small>第7章　/　第 21 页</small><h3>7.1.2 Vue开发环境</h3><p>通过“vue –V”命令查看当前安装的Vue CLI的版本号。</p><a href="images/7-image8.png.png" target="_blank"><img loading="lazy" src="images/7-image8.png.png" alt="课件插图"></a></article><article id="p22"><small>第7章　/　第 22 页</small><h3>Vue项目的创建和执行过程</h3><p>7.2</p></article><article id="p23"><small>第7章　/　第 23 页</small><h3>7.2.1 Vue项目的创建</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握Vue项目的创建，能够独立创建Vue项目</p></article><article id="p24"><small>第7章　/　第 24 页</small><h3>7.2.1 Vue项目的创建</h3><p>（1）打开用于存放项目的文件夹，在地址栏中输入cmd后按“Enter”键，在当前目录下打开命令提示符窗口，并通过如下命令创建一个名称为“chapter07”的项目。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>vue create chapter07</p></article><article id="p25"><small>第7章　/　第 25 页</small><h3>7.2.1 Vue项目的创建</h3><p>（2）执行完上述命令后，需要选择项目创建的预设配置</p><a href="images/7-image9.png.png" target="_blank"><img loading="lazy" src="images/7-image9.png.png" alt="课件插图"></a></article><article id="p26"><small>第7章　/　第 26 页</small><h3>7.2.1 Vue项目的创建</h3><p>（3）选择第1个选项，然后按“Enter”键，命令行窗口会提示选择什么包管理工具。</p><a href="images/7-image10.png.png" target="_blank"><img loading="lazy" src="images/7-image10.png.png" alt="课件插图"></a></article><article id="p27"><small>第7章　/　第 27 页</small><h3>7.2.1 Vue项目的创建</h3><p>（4）选中“Use NPM”后按下“Enter”键，等待项目创建，创建完成后如图。</p><a href="images/7-image11.png.png" target="_blank"><img loading="lazy" src="images/7-image11.png.png" alt="课件插图"></a></article><article id="p28"><small>第7章　/　第 28 页</small><h3>7.2.1 Vue项目的创建</h3><p>（5）通过“cd chapter07”命令进入到项目的目录，然后执行“npm run serve”命令启动chapter07项目的服务。</p><a href="images/7-image12.png.png" target="_blank"><img loading="lazy" src="images/7-image12.png.png" alt="课件插图"></a></article><article id="p29"><small>第7章　/　第 29 页</small><h3>7.2.1 Vue项目的创建</h3><p>（6）chapter07项目启动成功后，可以通过本地服务器中的8080端口进行访问。在浏览器中访问http://localhost:8080/进入项目的欢迎页面。</p><a href="images/7-image13.png.png" target="_blank"><img loading="lazy" src="images/7-image13.png.png" alt="课件插图"></a></article><article id="p30"><small>第7章　/　第 30 页</small><h3>7.2.1 Vue项目的创建</h3><p>（7）使用IDEA工具打开chapter07项目，可以看到一个默认生成的项目目录结构。</p><a href="images/7-image14.png.png" target="_blank"><img loading="lazy" src="images/7-image14.png.png" alt="课件插图"></a></article><article id="p31"><small>第7章　/　第 31 页</small><h3>7.2.2 Vue项目的执行过程</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>熟悉Vue项目的执行过程，能够简述App.vue、main.js和index.html三个文件的作用以及它们之间的联系</p></article><article id="p32"><small>第7章　/　第 32 页</small><h3>7.2.2 Vue项目的执行过程</h3><p>当执行“npm run serve”命令启动一个Vue项目时，项目会通过main.js文件将App.vue组件渲染到index.html文件指定的区域，从而在页面上显示内容。</p><p>1.App.vue文件</p><p>Vue项目的核心文件</p><p>Vue项目是由各种组件组成的，App.vue是项目的根组件。在根组件中可以引入其他组件，从而显示其他组件的内容</p><p>2.index.html文件</p><p>index.html文件是页面的入口文件，它负责加载和初始化项目所需的资源和组件，为用户提供一个与网站交互的页面。</p><p>3.main.js文件</p><p>main.js文件是项目的入口文件，该文件创建了Vue应用实例，Vue应用实例是Vue项目工作的基础</p></article><article id="p33"><small>第7章　/　第 33 页</small><h3>Vue开发基础</h3><p>7.3</p></article><article id="p34"><small>第7章　/　第 34 页</small><h3>7.3.1 单文件组件</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握单文件组件，能够说出单文件组件的基本构成</p></article><article id="p35"><small>第7章　/　第 35 页</small><h3>7.3.1 单文件组件</h3><p>Vue是一个支持组件化开发的框架，它允许将一个复杂的用户界面拆分成多个独立的组件，这些独立的组件被称为单文件组件。每个单文件组件由模板、逻辑、样式3个部分构成，单文件组件的基本结构如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;!-- 组件的模板代码 --&gt;
+&lt;/template&gt;
+&lt;script&gt;
+// 组件的逻辑代码
+export default {}
+&lt;/script&gt;
+&lt;style&gt;
+/* 组件的样式代码 */
+&lt;/style&gt;</p></article><article id="p36"><small>第7章　/　第 36 页</small><h3>7.3.2 数据绑定</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握数据绑定，能够定义数据并获取数据显示到页面中</p></article><article id="p37"><small>第7章　/　第 37 页</small><h3>7.3.2 数据绑定</h3><p>在一个Web应用中，页面中的数据通常是动态变化的，为了更方便地处理这些数据，Vue提供了数据绑定功能，能够将数据轻松地绑定到DOM中。绑定数据首先需要在&lt;script&gt;标签中定义数据，然后在&lt;template&gt;标签中获取数据，具体格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  {{ 数据名 }}
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  setup(){
+    return{
+      数据名:数据值,
+      ……
+    }
+  }
+}
+&lt;/script&gt;</p></article><article id="p38"><small>第7章　/　第 38 页</small><h3>7.3.2 数据绑定</h3><p>1.定义数据
+setup()函数是Vue3中特有的，在该函数中可以定义数据和方法，并且要通过一个return关键字返回一个对象，用于将对象中的数据暴露给模板和组件实例；
+为了让代码更简洁，Vue3中还提供了setup语法糖（Syntactic Sugar），它可以简化在&lt;script&gt;标签中定义数据的语法格式，具体格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  const 数据名=数据值
+&lt;/script&gt;</p></article><article id="p39"><small>第7章　/　第 39 页</small><h3>7.3.2 数据绑定</h3><p>2.获取数据
+Vue提供的Mustache语法（又称为双大括号语法）用于在模板中放入占位符。当页面渲染时，{{ 数据名 }}会被替换为对应的数据值。
+在Mustache语法中，还可以将表达式的值作为输出内容，表达式的值可以是字符串、数字等类型，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>{{ &#x27;Hello Vue.js&#x27; }}         //输出内容为Hello Vue.js
+{{ num + 1 }}                 //输出内容为num加1的值
+{{ obj.name }}                //输出内容为obj对象的属性
+{{ flag ? &#x27;a&#x27; : &#x27;b&#x27; }}     //输出内容为该三元表达式的值</p></article><article id="p40"><small>第7章　/　第 40 页</small><h3>7.3.2 数据绑定</h3><p>下面通过一个案例演示数据绑定的实现。
+（1）首先在项目的src\components文件夹下新建一个单文件组件TestVue01.vue，然后在该文件中编写代码，实现在页面中输出“学如逆水行舟，不进则退！”。
+（2）修改main.js文件，将导入的根组件替换为TestVue01.vue组件，具体代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue01.vue&#x27;</p></article><article id="p41"><small>第7章　/　第 41 页</small><h3>7.3.2 数据绑定</h3><p>（3）启动chapter07项目测试运行结果。打开IDEA终端，在IDEA终端中进入到项目chapter07的目录下，然后执行如下命令进行启动。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>npm run serve</p><p>（4）项目启动成功后，在浏览器地址栏中输入http://localhost:8080/并按“Enter”键，浏览器页面。</p><a href="images/7-image15.png.png" target="_blank"><img loading="lazy" src="images/7-image15.png.png" alt="课件插图"></a></article><article id="p42"><small>第7章　/　第 42 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握ref()函数和reactive()函数的使用，能够使用ref()函数和reactive()函数定义响应式数据</p></article><article id="p43"><small>第7章　/　第 43 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>在Vue3中，数据默认是非响应式的，也就是说，将数据定义出来并在页面中显示后，如果后续修改了数据，页面中显示的数据不会同步更新。为此，Vue 3提供了两个函数ref()和reactive()，用于绑定响应式的数据。
+1.ref()函数
+ref()函数用于将数据转换为响应式数据。使用ref()函数定义响应式数据的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>const 响应式数据 = ref(数据值)</p><p>如果要访问响应式数据的值，可以使用如下语法格式进行访问。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>响应式数据.value</p></article><article id="p44"><small>第7章　/　第 44 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>下面通过一个案例演示ref()函数的使用。
+（1）在项目的src\components文件夹下新建一个单文件组件TestVue02.vue，在该文件中定义响应式数据并修改该数据的值。为了清楚地展示响应式数据在修改后页面上的数据能同步更新，这里使用setTimeout()函数延迟修改响应式数据的值。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  {{resData}}
+&lt;/template&gt;
+&lt;script setup&gt;
+ import {ref} from &#x27;vue&#x27;
+  const resData = ref(&#x27;学如逆水行舟，不进则退！&#x27;)
+  setTimeout(()=&gt;{
+    resData.value = &#x27;不积跬步，无以至千里！&#x27;
+  },2000)
+&lt;/script&gt;</p></article><article id="p45"><small>第7章　/　第 45 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>（2）修改main.js文件，将导入的组件替换为TestVue02.vue组件。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue02.vue&#x27;</p></article><article id="p46"><small>第7章　/　第 46 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>(3)在浏览器地址栏中输入http://localhost:8080/后按“Enter”键，浏览器页面效果如下。</p><a href="images/7-image15.png.png" target="_blank"><img loading="lazy" src="images/7-image15.png.png" alt="课件插图"></a><p>等待2秒后，浏览器页面效果如下图。</p><a href="images/7-image16.png.png" target="_blank"><img loading="lazy" src="images/7-image16.png.png" alt="课件插图"></a></article><article id="p47"><small>第7章　/　第 47 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>2.reactive()函数
+reactive()函数用于创建一个响应式的对象或数组，具体语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>const 响应式对象或数组 = reactive(普通的对象或数组)</p><p>下面通过一个案例演示reactive()函数的使用。
+（1）在项目的src\components文件夹下新建一个单文件组件TestVue03.vue，在该文件中定义一个响应式对象并修改该对象的属性的值。
+（2）修改main.js文件，将导入的组件替换为TestVue03.vue组件。</p></article><article id="p48"><small>第7章　/　第 48 页</small><h3>7.3.3 ref()函数和reactive()函数</h3><p>（3）在浏览器地址栏中访问http://localhost:8080/。</p><a href="images/7-image17.png.png" target="_blank"><img loading="lazy" src="images/7-image17.png.png" alt="课件插图"></a><p>等待2秒后，浏览器页面效果如下。</p><a href="images/7-image18.png.png" target="_blank"><img loading="lazy" src="images/7-image18.png.png" alt="课件插图"></a></article><article id="p49"><small>第7章　/　第 49 页</small><h3>Vue指令</h3><p>7.4</p></article><article id="p50"><small>第7章　/　第 50 页</small><h3>7.4 Vue指令</h3><p>在实际开发中，经常需要操作页面中的元素并与之进行交互，例如动态修改元素的文本内容、为元素绑定事件、控制元素的显示与隐藏等。为此，Vue提供了一系列指令，它们是以v-为前缀的特殊属性。通过这些指令，开发者能够使用更简洁的代码实现这些功能。本节将对Vue中的常用指令进行讲解。</p></article><article id="p51"><small>第7章　/　第 51 页</small><h3>7.4.1 v-bind和v-model</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握v-bind和v-model的使用，能够使用v-bind为元素属性动态绑定值，并且能够使用v-model在表单元素上实现双向数据绑定</p></article><article id="p52"><small>第7章　/　第 52 页</small><h3>7.4.1 v-bind和v-model</h3><p>1.v-bind
+v-bind用于为元素属性动态地绑定属性值，v-bind的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-bind:属性名=&quot;数据&quot;&gt;&lt;/标签名&gt;</p><p>上述语法格式还可以简写为如下形式。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 :属性名=&quot;数据&quot;&gt;&lt;/标签名&gt;</p></article><article id="p53"><small>第7章　/　第 53 页</small><h3>7.4.1 v-bind和v-model</h3><p>下面通过一个案例演示v-bind的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue04.vue，在该文件中定义一个&lt;a&gt;标签，并为其绑定href属性值。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;a :href=&quot;linkUrl&quot;&gt;百度&lt;/a&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+import {ref} from &#x27;vue&#x27;;
+const linkUrl = ref(&#x27;https://www.baidu.com/&#x27;)
+&lt;/script&gt;</p><p>（2）修改main.js文件，将导入的组件替换为TestVue04.vue组件。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue04.vue&#x27;</p></article><article id="p54"><small>第7章　/　第 54 页</small><h3>7.4.1 v-bind和v-model</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image19.png.png" target="_blank"><img loading="lazy" src="images/7-image19.png.png" alt="课件插图"></a><p>单击该超链接，效果如下。</p><a href="images/7-image20.png.png" target="_blank"><img loading="lazy" src="images/7-image20.png.png" alt="课件插图"></a></article><article id="p55"><small>第7章　/　第 55 页</small><h3>7.4.1 v-bind和v-model</h3><p>2.v-model
+在处理表单信息时，经常需要将表单输入框中的内容同步给JavaScript中相应的变量，如果使用原生JavaScript代码实现，还需要手动选择输入框元素并添加事件监听器，代码会比较烦琐，而通过v-model可以非常方便地实现这一功能。
+v-model用于实现表单元素的双向数据绑定，其语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-model=&quot;数据&quot;&gt;&lt;/标签名&gt;</p></article><article id="p56"><small>第7章　/　第 56 页</small><h3>7.4.1 v-bind和v-model</h3><p>下面通过一个案例演示v-model的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue05.vue，在该文件中定义一个表单输入框，并为其添加初始输入数据。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  请输入姓名：&lt;input type=&quot;text&quot; v-model=&quot;name&quot;&gt; &lt;br&gt;&lt;br&gt;
+  {{name}}，欢迎你
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {ref} from &#x27;vue&#x27;;
+  const name = ref(&#x27;张三&#x27;)
+&lt;/script&gt;</p><p>（2）修改main.js文件，将导入的组件替换为TestVue05.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue05.vue&#x27;</p></article><article id="p57"><small>第7章　/　第 57 页</small><h3>7.4.1 v-bind和v-model</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image21.png.png" target="_blank"><img loading="lazy" src="images/7-image21.png.png" alt="课件插图"></a><p>修改输入框中的数据为“李四”，效果如下图。</p><a href="images/7-image22.png.png" target="_blank"><img loading="lazy" src="images/7-image22.png.png" alt="课件插图"></a></article><article id="p58"><small>第7章　/　第 58 页</small><h3>7.4.2 v-on</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握v-on的使用，能够使用v-on为目标元素绑定事件</p></article><article id="p59"><small>第7章　/　第 59 页</small><h3>7.4.2 v-on</h3><p>在前端开发中，经常需要处理用户的交互事件，例如单击、输入、鼠标移动等。为此，Vue提供了一个指令v-on，用来为DOM元素绑定事件。
+v-on的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-on:事件名=&quot;事件处理器&quot;&gt;&lt;/标签名&gt;</p><p>上述语法格式还可以简写为如下形式。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 @事件名=&quot;事件处理器&quot;&gt;&lt;/标签名&gt;</p></article><article id="p60"><small>第7章　/　第 60 页</small><h3>7.4.2 v-on</h3><p>下面通过一个案例演示v-on的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue06.vue，在该文件中定义一个按钮，并为该按钮绑定一个单击事件。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;button @click=&quot;showInfo&quot;&gt;单击我&lt;/button&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  const showInfo = () =&gt;{
+    alert(&quot;乘风破浪，砥砺前行！&quot;)
+  }
+&lt;/script&gt;</p><p>（2）修改main.js文件，将导入的组件替换为TestVue06.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue06.vue&#x27;</p></article><article id="p61"><small>第7章　/　第 61 页</small><h3>7.4.2 v-on</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><p>单击按钮，效果如下图。</p><a href="images/7-image23.png.png" target="_blank"><img loading="lazy" src="images/7-image23.png.png" alt="课件插图"></a><a href="images/7-image24.png.png" target="_blank"><img loading="lazy" src="images/7-image24.png.png" alt="课件插图"></a></article><article id="p62"><small>第7章　/　第 62 页</small><h3>7.4.3 v-if和v-show</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握v-if和v-show的使用，能够使用v-if和v-show根据不同的条件渲染不同的元素</p></article><article id="p63"><small>第7章　/　第 63 页</small><h3>7.4.3 v-if和v-show</h3><p>1.v-if
+v-if用于根据条件决定是否添加或删除DOM元素来实现条件渲染。当条件为真时，元素会被添加到DOM中；当条件为假时，元素会从DOM中移除。
+v-if有两种使用方式，具体如下。
+①直接给定一个条件，控制单个元素的添加或删除，语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名v-if=&quot;条件&quot;&gt;&lt;/标签名&gt;</p><p>②结合v-else-if和v-else来控制不同元素的添加或删除。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名v-if=&quot;条件A&quot;&gt;元素A&lt;/标签名&gt;
+&lt;标签名v-else-if=&quot;条件B&quot;&gt;元素B&lt;/标签名&gt;
+&lt;标签名v-else&gt;元素C&lt;/标签名&gt;</p></article><article id="p64"><small>第7章　/　第 64 页</small><h3>7.4.3 v-if和v-show</h3><p>下面通过一个案例演示v-if的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue07.vue，在该文件中定义一个输入框，根据输入的分数判定成绩等级。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+请输入您的分数：
+  &lt;input type=&quot;text&quot; v-model=&quot;score&quot;&gt;&lt;br&gt;&lt;br&gt;
+您的等级为：
+  &lt;p v-if=&quot;score &gt;= 60&quot;&gt;及格&lt;/p&gt;
+  &lt;p v-else&gt;不及格&lt;/p&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {ref} from &#x27;vue&#x27;;
+  const score = ref(&#x27;50&#x27;)
+&lt;/script&gt;</p></article><article id="p65"><small>第7章　/　第 65 页</small><h3>7.4.3 v-if和v-show</h3><p>（2）修改main.js文件，将导入的组件替换为TestVue07.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue07.vue&#x27;</p></article><article id="p66"><small>第7章　/　第 66 页</small><h3>7.4.3 v-if和v-show</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><p>将分数改为80，效果如下图。</p><a href="images/7-image25.png.png" target="_blank"><img loading="lazy" src="images/7-image25.png.png" alt="课件插图"></a><a href="images/7-image26.png.png" target="_blank"><img loading="lazy" src="images/7-image26.png.png" alt="课件插图"></a></article><article id="p67"><small>第7章　/　第 67 页</small><h3>7.4.3 v-if和v-show</h3><p>2.v-show
+v-show也可以用于根据条件控制元素的显示与隐藏，但是它与v-for不同的是，v-show的原理是通过设置元素的样式属性display来控制它的显示与隐藏。当v-show的条件为假时，会为元素添加display:none样式，反之则不添加。
+v-show的条件无论如何变化，元素都不会从DOM中移除，因此v-show更适合于频繁切换显示与隐藏的场景，因为它不需要频繁操作DOM，性能相对较高。
+v-show的语法格式与v-if单独使用时相同。</p></article><article id="p68"><small>第7章　/　第 68 页</small><h3>7.4.3 v-if和v-show</h3><p>下面通过一个案例演示v-show的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue08.vue，在该文件中分别通过v-if和v-show控制两个元素的显示与隐藏。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;p v-if=&quot;flag&quot;&gt;v-if控制的元素&lt;/p&gt;
+  &lt;p v-show=&quot;flag&quot;&gt;v-show控制的元素&lt;/p&gt;
+  &lt;button @click=&quot;flag = !flag&quot;&gt;显示/隐藏&lt;/button&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {ref} from &#x27;vue&#x27;;
+  const flag = ref(true)
+&lt;/script&gt;</p><p>（2）修改main.js文件，将导入的组件替换为TestVue08.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue08.vue&#x27;</p></article><article id="p69"><small>第7章　/　第 69 页</small><h3>7.4.3 v-if和v-show</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”，打开浏览器开发者工具的Elements选项。</p><a href="images/7-image27.png.png" target="_blank"><img loading="lazy" src="images/7-image27.png.png" alt="课件插图"></a></article><article id="p70"><small>第7章　/　第 70 页</small><h3>7.4.3 v-if和v-show</h3><p>单击“显示/隐藏”按钮，效果如下图。</p><a href="images/7-image28.png.png" target="_blank"><img loading="lazy" src="images/7-image28.png.png" alt="课件插图"></a></article><article id="p71"><small>第7章　/　第 71 页</small><h3>7.4.4 v-for</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握v-for的使用，能够使用v-for基于数组、对象或数字渲染列表</p></article><article id="p72"><small>第7章　/　第 72 页</small><h3>7.4.4 v-for</h3><p>v-for是Vue中的列表渲染指令，用于基于一个数组、对象或数字来循环渲染一个列表。
+①使用v-for基于数组渲染列表的语法格式如下</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-for= &quot;(item, [index]) in arr&quot;&gt;&lt;/标签名&gt;</p><p>②使用v-for基于对象渲染列表的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-for = &quot;value, [key], [index]&quot; in obj&gt;&lt;/标签名&gt;</p><p>③使用v-for基于数字渲染列表的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;标签名 v-for = &quot;item, [index]&quot; in num&gt;&lt;/标签名&gt;</p></article><article id="p73"><small>第7章　/　第 73 页</small><h3>7.4.4 v-for</h3><p>下面通过一个案例演示v-for的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue09.vue，在该文件中使用v-for分别基于数组和对象渲染列表。</p><p>（2）修改main.js文件，将导入的组件替换为TestVue09.vue组件</p></article><article id="p74"><small>第7章　/　第 74 页</small><h3>7.4.4 v-for</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image29.png.png" target="_blank"><img loading="lazy" src="images/7-image29.png.png" alt="课件插图"></a></article><article id="p75"><small>第7章　/　第 75 页</small><h3>组件</h3><p>7.5</p></article><article id="p76"><small>第7章　/　第 76 页</small><h3>7.5.1 组件的生命周期</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握组件的生命周期，能够使用生命周期钩子函数在特定时机执行特定的操作</p></article><article id="p77"><small>第7章　/　第 77 页</small><h3>7.5.1 组件的生命周期</h3><p>在Vue中，组件的生命周期是指一个组件从被创建到被销毁的整个过程，这个过程包括组件的创建、挂载、更新、销毁四个主要阶段。在这些阶段中，Vue提供了一系列相应的生命周期钩子函数，它们会在对应的阶段自动执行。通过这些函数，开发者可以在某个特定的时机执行特定的逻辑。</p></article><article id="p78"><small>第7章　/　第 78 页</small><h3>7.5.1 组件的生命周期</h3><p>Vue 3中的生命周期钩子函数如下。</p><div class="tbl"><table><tr><td>函数</td><td>描述</td></tr><tr><td>onBeforeMount()</td><td>在组件被挂载到DOM前执行</td></tr><tr><td>onMounted()</td><td>在组件被挂载到DOM后执行</td></tr><tr><td>onBeforeUpdate()</td><td>在组件即将因为响应式状态变更而更新其DOM之前执行</td></tr><tr><td>onUpdated()</td><td>在组件因为响应式状态变更而更新其DOM之后执行</td></tr><tr><td>onBeforeUnmount()</td><td>在组件实例被销毁前执行</td></tr><tr><td>onUnmounted()</td><td>在组件实例被销毁后执行</td></tr></table></div></article><article id="p79"><small>第7章　/　第 79 页</small><h3>7.5.1 组件的生命周期</h3><p>Vue 3中的生命周期钩子函数的使用格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  import { 函数名称 } from &#x27;vue&#x27;;
+  函数名称(()=&gt;{
+    //执行操作
+  })
+&lt;/script&gt;</p></article><article id="p80"><small>第7章　/　第 80 页</small><h3>7.5.1 组件的生命周期</h3><p>下面通过一个案例演示生命周期钩子函数的使用。
+（1）在项目的src/components目录下新建一个单文件组件TestVue10.vue，在该文件中通过生命周期钩子函数查看在特定时间点下的DOM元素。</p><p>（2）修改main.js文件，将导入的组件替换为TestVue10.vue组件</p></article><article id="p81"><small>第7章　/　第 81 页</small><h3>7.5.1 组件的生命周期</h3><p>（3）在确保浏览器的开发者工具打开的前提下，访问“http://localhost:8080/”。</p><a href="images/7-image30.png.png" target="_blank"><img loading="lazy" src="images/7-image30.png.png" alt="课件插图"></a></article><article id="p82"><small>第7章　/　第 82 页</small><h3>7.5.2 组件的注册与引用</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握组件的注册与引用，能够注册全局组件和局部组件，并能够引用组件</p></article><article id="p83"><small>第7章　/　第 83 页</small><h3>7.5.2 组件的注册与引用</h3><p>当在Vue项目中定义了一个新的组件后，要想在其他组件中引用这个组件，需要对这个组件进行注册。组件注册的方式有两种，分别是全局注册和局部注册。
+1.全局注册
+全局注册组件是指将一个组件注册到全局范围，使得该组件可以在当前项目的任何地方被引用。全局组件需要在main.js文件中通过Vue应用实例的component()方法进行注册，该方法的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>component(&#x27;组件名称&#x27;，需要引入的组件)</p></article><article id="p84"><small>第7章　/　第 84 页</small><h3>7.5.2 组件的注册与引用</h3><p>下面通过一个示例演示如何全局注册一个名称为GlobalComponent的组件。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createApp } from &#x27;vue&#x27;
+import GlobalComponent from &#x27;./GlobalComponent.vue&#x27;
+const app = createApp({})    
+app.component(&#x27;GlobalComponent&#x27;, GlobalComponent)
+app.mount(&#x27;#app&#x27;)</p><p>全局组件GlobalComponent注册完成后，即可在模板中引用该组件。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;GlobalComponent/&gt;
+&lt;/template&gt;</p></article><article id="p85"><small>第7章　/　第 85 页</small><h3>7.5.2 组件的注册与引用</h3><p>2.局部注册
+局部注册是指在某个组件中注册另一个组件，被局部注册的组件只能在当前组件中使用。例如，在组件A中注册了组件B，则组件B只能在组件A中使用。</p></article><article id="p86"><small>第7章　/　第 86 页</small><h3>7.5.2 组件的注册与引用</h3><p>局部注册的示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script&gt;
+import PartComponent from &#x27;./PartComponent.vue&#x27;
+export default {
+  components: {
+    &#x27;PartComponent&#x27;: PartComponent
+  }
+}
+&lt;/script&gt;</p></article><article id="p87"><small>第7章　/　第 87 页</small><h3>7.5.2 组件的注册与引用</h3><p>在使用setup语法糖时，导入的组件会被自动注册，无须手动进行注册，导入后可以直接在当前组件的模板中使用，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;PartComponent/&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import PartComponent from &#x27;./PartComponent.vue&#x27;
+&lt;/script&gt;</p></article><article id="p88"><small>第7章　/　第 88 页</small><h3>7.5.3 组件传递数据</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握组件传递数据，能够使用props实现父组件向子组件传递数据，以及使用自定义事件实现子组件向父组件传递数据</p></article><article id="p89"><small>第7章　/　第 89 页</small><h3>7.5.3 组件传递数据</h3><p>在实际开发中，经常会遇到不同组件之间需要共享或传递一些数据。例如一个页面由导航栏组件和内容组件组成，当用户单击导航栏中的链接时，需要传递相应的数据到内容组件以展示相关的内容。
+当一个组件中引入了其他组件时，当前组件被称为父组件，而引入的组件被称为子组件，父组件和子组件是一个相对的概念。父组件可以传递数据给子组件，子组件也可传递数据给父组件。</p></article><article id="p90"><small>第7章　/　第 90 页</small><h3>7.5.3 组件传递数据</h3><p>1.父组件向子组件传递数据
+父组件向子组件传递数据可以通过props来实现。若要实现父组件向子组件传递数据，需要先在子组件中声明props，表示子组件可以从父组件中接收哪些数据。子组件在接收这些数据时，需要在其组件定义中显式声明这些属性，以便Vue能够正确地处理和验证这些传递过来的值。
+在使用setup语法糖时，声明props需要使用defineProps()函数来实现，具体语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+defineProps(
+    {属性1: 类型}, 
+    {属性2: 类型},
+    ……
+)
+&lt;/script&gt;</p></article><article id="p91"><small>第7章　/　第 91 页</small><h3>7.5.3 组件传递数据</h3><p>当在父组件中引用了子组件后，如果子组件声明了props，则可以在父组件中向子组件传递数据，语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;子组件名称 :属性1=&quot;数据1&quot; :属性2=&quot;数据2&quot; ……/&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+//导入子组件
+//定义数据
+&lt;/script&gt;</p></article><article id="p92"><small>第7章　/　第 92 页</small><h3>7.5.3 组件传递数据</h3><p>下面通过一个案例演示如何将父组件的数据传递给子组件。
+（1）在项目的src/components目录下新建两个文件TestVue11.vue和TestVue12.vue，分别用于展示子组件的内容和父组件的内容，并将父组件中的数据传递给子组件中进行展示。TestVue11.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h2&gt;子组件&lt;/h2&gt;
+  {{parentData}}
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {defineProps} from &#x27;vue&#x27;
+  defineProps({
+    parentData : String
+  })
+&lt;/script&gt;</p></article><article id="p93"><small>第7章　/　第 93 页</small><h3>7.5.3 组件传递数据</h3><p>TestVue12.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h1&gt;父组件&lt;/h1&gt;
+  &lt;TestVue11 :parentData=&quot;msg&quot;/&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import TestVue11 from &#x27;./TestVue11.vue&#x27;
+  import {ref} from &quot;vue&quot;;
+  const msg = ref(&#x27;父组件中的数据&#x27;)
+&lt;/script&gt;</p><p>（2）修改main.js文件，将导入的组件替换为TestVue12.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue12.vue&#x27;</p></article><article id="p94"><small>第7章　/　第 94 页</small><h3>7.5.3 组件传递数据</h3><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image31.png.png" target="_blank"><img loading="lazy" src="images/7-image31.png.png" alt="课件插图"></a></article><article id="p95"><small>第7章　/　第 95 页</small><h3>7.5.3 组件传递数据</h3><p>2.子组件向父组件传递数据
+在Vue中，子组件向父组件传递数据可以通过自定义事件来实现。在使用自定义事件时，需要在子组件中声明和触发自定义事件，在父组件中监听自定义事件。。
+想要使用自定义事件传递数据，首先需要在子组件中使用defineEmits()函数声明该事件，语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  const emit = defineEmits([&#x27;自定义事件名称&#x27;])
+&lt;/script&gt;</p><p>自定义事件声明完成后，通过emit()函数触发该事件，并将数据传递给父组件，语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>emit(&#x27;自定义事件名称&#x27;,&#x27;需要传递的数据&#x27;)</p></article><article id="p96"><small>第7章　/　第 96 页</small><h3>7.5.3 组件传递数据</h3><p>父组件想要获取到子组件传递的数据，可以通过v-on来监听子组件抛出的事件，并对接收到的数据进行处理，监听子组件抛出事件的语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;子组件名称 @自定义事件名称=&quot;事件处理器&quot; /&gt;</p><p>在上述语法格式中，当触发该自定义事件时，父组件会接收到子组件中传递的数据，在事件处理器中可以对该数据进行处理，语法格式如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  const 方法名 = (数据) =&gt;{
+  //处理接收到数据
+  }
+&lt;/script&gt;</p></article><article id="p97"><small>第7章　/　第 97 页</small><h3>7.5.3 组件传递数据</h3><p>下面通过一个案例演示如何将子组件的数据传递给父组件。
+（1）在项目的src/components目录下新建两个文件TestVue13.vue和TestVue14.vue，分别用于展示子组件的内容和父组件的内容，在子组件中定义一个按钮，当单击该按钮时将子组件的数据传递给父组件。TestVue13.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h2&gt;子组件&lt;/h2&gt;
+  &lt;button @click=&quot;sendMsg&quot;&gt;向父组件发送数据&lt;/button&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {defineEmits} from &quot;vue&quot;;
+  const emit = defineEmits([&#x27;get-message&#x27;])
+  const sendMsg = () =&gt;{
+    emit(&#x27;get-message&#x27;,&#x27;子组件中的数据&#x27;)
+  }
+&lt;/script&gt;</p></article><article id="p98"><small>第7章　/　第 98 页</small><h3>7.5.3 组件传递数据</h3><p>TestVue14.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h1&gt;父组件&lt;/h1&gt;
+  {{message}}
+  &lt;TestVue13 @get-message=&quot;getMessage&quot; /&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import TestVue13 from &#x27;./TestVue13.vue&#x27;
+  import {ref} from &quot;vue&quot;;
+  const message = ref(&#x27;&#x27;)
+  const getMessage = msg =&gt;{
+    message.value = msg
+  }
+&lt;/script&gt;</p></article><article id="p99"><small>第7章　/　第 99 页</small><h3>7.5.3 组件传递数据</h3><p>（2）修改main.js文件，将导入的组件替换为TestVue14.vue组件</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import App from &#x27;./components/TestVue14.vue&#x27;</p><p>（3）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image32.png.png" target="_blank"><img loading="lazy" src="images/7-image32.png.png" alt="课件插图"></a></article><article id="p100"><small>第7章　/　第 100 页</small><h3>7.5.3 组件传递数据</h3><p>单击“向父组件发送数据”按钮，效果如下图。</p><a href="images/7-image33.png.png" target="_blank"><img loading="lazy" src="images/7-image33.png.png" alt="课件插图"></a></article><article id="p101"><small>第7章　/　第 101 页</small><h3>Vue路由</h3><p>7.6</p></article><article id="p102"><small>第7章　/　第 102 页</small><h3>7.6 Vue路由</h3><p>在Vue项目中，主要通过单一的HTML页面集成多个组件来展示不同的功能。由于一个项目包含的组件众多，并且功能也各不相同，所以不会同时在一个页面上展示所有组件，而是希望通过单击链接或其他方式切换到对应功能的组件。为了解决这个问题，Vue提供了路由机制，它可以实现在不刷新页面的情况下切换不同的组件。本节将讲解Vue中的路由的使用。</p></article><article id="p103"><small>第7章　/　第 103 页</small><h3>7.6.1 Vue Router的安装与使用</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握Vue Router的安装与使用，能够安装Vue Router，并实现基本的路由功能</p></article><article id="p104"><small>第7章　/　第 104 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>在Vue中，路由就是用于根据不同的URL路径展示不同内容或页面的一种机制，它的核心是Vue Router。Vue Router是Vue官方提供的路由管理器，它简化了路由配置和管理的复杂性，使开发者能够轻松实现路由功能。下面对Vue Router的安装与基本使用进行讲解。
+Vue Router可以使用npm包管理工具进行安装，具体命令如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>npm install vue-router</p><p>Vue Router安装完成后，就可以使用路由了。实现路由功能大致包括以下4个步骤。
+1.定义路由组件
+路由组件就是实际要展示在页面上的组件，与普通组件没有区别，通过路由功能可以实现路由组件之间的动态加载和渲染。</p></article><article id="p105"><small>第7章　/　第 105 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>2.创建路由实例并定义路由规则
+创建路由实例是指初始化一个路由对象，该对象包含了所有关于路由的配置和逻辑。定义路由规则是指将URL映射到特定的组件上，当用户访问特定的URL时，路由会根据定义的路由规则来渲染对应的组件。在Vue中，使用createRouter()函数来创建路由实例，示例如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createRouter, createWebHashHistory } from &#x27;vue-router&#x27;;
+//此处省略了导入ComponentA组件和ComponentB组件的代码
+const router = createRouter({
+    history: createWebHashHistory(),
+    routes: [
+        {path: &#x27;/pathA&#x27;,component: ComponentA},
+        {path: &#x27;/pathB&#x27;,component: ComponentB}
+        ……
+    ]
+});</p></article><article id="p106"><small>第7章　/　第 106 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>3.导入并挂载路由实例
+为了使项目所有模块都能使用创建好的路由实例，需要在main.js文件中导入并挂载路由实例，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createApp } from &#x27;vue&#x27;;
+import App from &#x27;./App.vue&#x27;;
+import router from &#x27;./router&#x27;;
+const app = createApp(App);
+app.use(router);
+app.mount(&#x27;#app&#x27;);</p></article><article id="p107"><small>第7章　/　第 107 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>4.定义路由链接和路由视图
+为了在页面中将路由对应的组件显示出来，还需要在父组件中定义路由视图。路由视图使用&lt;router-view&gt;标签定义，该标签会被渲染成当前路由对应的组件。另外，为了方便在不同组件之间切换，可以通过&lt;router-link&gt;标签定义路由链接，该标签的to属性用于指定链接路径，与路由规则中path属性指定的URL对应。
+定义路由视图和路由链接的示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;router-link to=&quot;/pathA&quot;&gt;组件A&lt;/router-link&gt;
+  &lt;router-link to=&quot;/pathB&quot;&gt;组件B&lt;/router-link&gt;
+  &lt;router-view&gt;&lt;/router-view&gt;
+&lt;/template&gt;</p></article><article id="p108"><small>第7章　/　第 108 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>下面通过一个案例演示路由功能的实现。该案例要求实现在根组件App.vue中通过单击链接来动态切换和显示不同的组件。
+（1）在项目的src/components目录下新建两个文件TestVue15.vue和TestVue16.vue，用于展示页面的切换效果。TestVue15.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+   &lt;h2&gt;经济面貌&lt;/h2&gt;
+   &lt;p&gt;繁荣昌盛，日新月异&lt;/p&gt;
+ &lt;/template&gt;</p><p>TestVue16.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h2&gt;教育事业&lt;/h2&gt;
+  &lt;p&gt;硕果累累，桃李满园&lt;/p&gt;
+&lt;/template&gt;</p></article><article id="p109"><small>第7章　/　第 109 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>（2）在项目的src目录下新建文件router.js，在该文件中创建路由实例并定义路由规则，代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createRouter, createWebHashHistory } from &#x27;vue-router&#x27;;
+import TestVue15 from &#x27;./components/TestVue15.vue&#x27;;
+import TestVue16 from &#x27;./components/TestVue16.vue&#x27;;
+const router = createRouter({
+    history: createWebHashHistory(),
+    routes:[
+        {path: &#x27;/test15&#x27;,component: TestVue15},
+        {path: &#x27;/test16&#x27;,component: TestVue16}
+    ]
+})
+export default router;</p></article><article id="p110"><small>第7章　/　第 110 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>（3）在main.js文件中导入并挂载路由实例。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createApp } from &#x27;vue&#x27;;
+import App from &#x27;./App.vue&#x27;;
+import router from &#x27;./router&#x27;;
+const app = createApp(App);
+app.use(router);
+app.mount(&#x27;#app&#x27;);</p></article><article id="p111"><small>第7章　/　第 111 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>（4）在App.vue文件中定义路由连接和路由视图。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h1&gt;中国风貌&lt;/h1&gt;
+  &lt;router-link to=&quot;/test15&quot;&gt;经济&lt;/router-link&gt; &amp;nbsp;
+  &lt;router-link to=&quot;/test16&quot;&gt;教育&lt;/router-link&gt;
+  &lt;hr&gt;
+  &lt;router-view&gt;&lt;/router-view&gt;
+&lt;/template&gt;</p></article><article id="p112"><small>第7章　/　第 112 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>（5）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image34.png.png" target="_blank"><img loading="lazy" src="images/7-image34.png.png" alt="课件插图"></a></article><article id="p113"><small>第7章　/　第 113 页</small><h3>7.6.1 Vue Router的安装与使用</h3><p>（6）分别单击“经济”和教育链接，效果如下。</p><a href="images/7-image35.png.png" target="_blank"><img loading="lazy" src="images/7-image35.png.png" alt="课件插图"></a><a href="images/7-image36.png.png" target="_blank"><img loading="lazy" src="images/7-image36.png.png" alt="课件插图"></a></article><article id="p114"><small>第7章　/　第 114 页</small><h3>7.6.2 路由传参</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握路由传参，能够通过params传递动态路径参数、通过query传递查询参数</p></article><article id="p115"><small>第7章　/　第 115 页</small><h3>7.6.2 路由传参</h3><p>在Vue中，路由就是用
+在实际开发中，经常需要在页面跳转时传递一些数据，例如从列表跳转到详情页时，需要传递选中项的ID以获取该项的详细内容，这时可以通过路由传参来实现。
+Vue Router提供了两种传参方式，分别是通过params传递动态路径参数和通过query传递查询参数，下面分别讲解这两种方式。
+1.通过params传递动态路径参数
+通过params传递动态路径参数时，首先需要在路由规则中指定这些参数。在路由规则中可以使用“:参数名”的方式指定动态路径参数，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>{path: &#x27;/showDetail/:param1/:param2&#x27;,component: showDetail}</p></article><article id="p116"><small>第7章　/　第 116 页</small><h3>7.6.2 路由传参</h3><p>在路由规则中指定了动态路径参数后，可以在组件中使用&lt;router-link&gt;标签定义路由链接时指定这些参数的具体值，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;router-link to=&quot;/showDetail/value1/value2&quot;&gt;链接名称&lt;/router-link&gt;</p><p>指定了动态路径参数的具体值后，可以在对应组件中获取这些参数的值。在获取参数值时需要用到useRoute()函数，该函数用于获取包含当前路由信息的对象，通过该对象的params值可以获取当前路由中指定的动态路径参数。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  import {useRoute} from &quot;vue-router&quot;;
+  const route = useRoute()
+  route.params.param1
+  route.params.param2
+&lt;/script&gt;</p></article><article id="p117"><small>第7章　/　第 117 页</small><h3>7.6.2 路由传参</h3><p>2.通过query传递查询参数
+通过query传递查询参数时，路由规则中不需要预先指定这些参数，只需要定义问号“?”前面的路径即可，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>{path: &#x27;/showDetail&#x27;,component: showDetail}</p><p>在组件中使用&lt;router-link&gt;标签定义路由链接时，需要在URL路径后面附加查询参数，示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;router-link to=&quot;/showDetail?param1=value1&amp;param2=value2&quot;&gt;链接名称
+&lt;/router-link&gt;</p></article><article id="p118"><small>第7章　/　第 118 页</small><h3>7.6.2 路由传参</h3><p>在对应组件中，可以通过useRoute()函数获取包含当前路由信息的对象，并通过该对象的query值获取URL路径中的查询参数。获取查询参数的示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;script setup&gt;
+  import {useRoute} from &quot;vue-router&quot;;
+  const route = useRoute()
+  route.query.param1
+  route.query.param2
+&lt;/script&gt;</p></article><article id="p119"><small>第7章　/　第 119 页</small><h3>7.6.2 路由传参</h3><p>下面通过一个案例演示如何传递动态路径参数和查询参数。
+（1）在项目的src\components目录下新建两个文件TestVue17.vue和TestVue18.vue，分别用于接收动态路径参数和查询参数并展示到页面中，TestVue17.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h2&gt;动态路径参数&lt;/h2&gt;
+  &lt;p&gt;学号：{{userId}}   姓名：{{userName}}&lt;/p&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {useRoute} from &quot;vue-router&quot;;
+  import {ref} from &quot;vue&quot;;
+  const userId = ref(0)
+  const userName = ref(&quot;&quot;)
+  const route = useRoute()
+  userId.value = route.params.id
+  userName.value = route.params.name
+&lt;/script&gt;</p></article><article id="p120"><small>第7章　/　第 120 页</small><h3>7.6.2 路由传参</h3><p>TestVue18.vue代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;h2&gt;查询参数&lt;/h2&gt;
+  &lt;p&gt;学号：{{id}}   姓名：{{name}}&lt;/p&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+  import {useRoute} from &quot;vue-router&quot;;
+  import {ref} from &quot;vue&quot;;
+  const id = ref(0)
+  const name = ref(&quot;&quot;)
+  const route = useRoute()
+  id.value = route.query.id
+  name.value = route.query.name
+&lt;/script&gt;</p></article><article id="p121"><small>第7章　/　第 121 页</small><h3>7.6.2 路由传参</h3><p>（2）在router.js文件中创建路由实例并定义路由规则。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>import { createRouter, createWebHashHistory } from &#x27;vue-router&#x27;;
+import TestVue17 from &#x27;./components/TestVue17.vue&#x27;;
+import TestVue18 from &quot;./components/TestVue18.vue&quot;;
+//创建路由实例
+const router = createRouter({
+    history: createWebHashHistory(),
+    routes:[
+        {path: &#x27;/test17/:id/:name&#x27;,component: TestVue17},
+        {path: &#x27;/test18&#x27;,component: TestVue18}
+    ]
+})
+export default router;</p></article><article id="p122"><small>第7章　/　第 122 页</small><h3>7.6.2 路由传参</h3><p>（3）在App.vue中定义路由链接和路由视图</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+&lt;h1&gt;路由传参&lt;/h1&gt;
+  &lt;router-link to=&quot;/test17/1/张三&quot;&gt;获取动态路径参数&lt;/router-link&gt; &amp;nbsp;
+  &lt;router-link to=&quot;/test18?id=2&amp;name=李四&quot;&gt;获取查询参数&lt;/router-link&gt;
+  &lt;hr&gt;
+  &lt;router-view&gt;&lt;/router-view&gt;
+&lt;/template&gt;</p></article><article id="p123"><small>第7章　/　第 123 页</small><h3>7.6.2 路由传参</h3><p>（4）在浏览器地址栏中访问“http://localhost:8080/”。</p><a href="images/7-image37.png.png" target="_blank"><img loading="lazy" src="images/7-image37.png.png" alt="课件插图"></a></article><article id="p124"><small>第7章　/　第 124 页</small><h3>7.6.2 路由传参</h3><p>（5）分别单击“获取动态路径参数”和“获取查询参数”链接，效果如下。</p><a href="images/7-image38.png.png" target="_blank"><img loading="lazy" src="images/7-image38.png.png" alt="课件插图"></a><a href="images/7-image39.png.png" target="_blank"><img loading="lazy" src="images/7-image39.png.png" alt="课件插图"></a></article><article id="p125"><small>第7章　/　第 125 页</small><h3>7.6.3 编程式路由</h3><a href="images/7-image3.png.png" target="_blank"><img loading="lazy" src="images/7-image3.png.png" alt="课件插图"></a><p>先定一个小目标！</p><p>掌握编程式路由的使用，能够通过编程式路由实现跳转</p></article><article id="p126"><small>第7章　/　第 126 页</small><h3>7.6.3 编程式路由</h3><p>在Vue中，路由的跳转通常有两种主要方式，分别为声明式路由和编程式路由。其中，使用&lt;router-link&gt;标签定义路由链接的方式属于声明式路由，前面已经介绍过。然而在某些情况下，可能需要通过JavaScript代码动态地控制路由的跳转，例如单击某个按钮时进行路由跳转，对此可以通过编程式路由实现。</p></article><article id="p127"><small>第7章　/　第 127 页</small><h3>7.6.3 编程式路由</h3><p>编程式路由是先通过useRouter()函数获取全局路由实例，然后通过调用该实例的push()方法实现路由跳转。push()方法可以接收一个字符串路径作为参数，用于跳转到路由规则中与该路径对应的路由组件。示例代码如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>&lt;template&gt;
+  &lt;button @click=&quot;toHome&quot;&gt;去首页&lt;/button&gt;
+  &lt;router-view&gt;&lt;/router-view&gt;
+&lt;/template&gt;
+&lt;script setup&gt;
+import {useRouter} from &quot;vue-router&quot;
+//获取全局路由实例
+const router = useRouter()
+//实现路由跳转
+const toHome = () =&gt; {
+  router.push(&#x27;/home&#x27;)
+}
+&lt;script&gt;</p></article><article id="p128"><small>第7章　/　第 128 页</small><h3>7.6.3 编程式路由</h3><p>编程式路由跳转时，如果需要传递参数，可以在push()方法中传递一个描述路由信息的对象作为参数，该对象可以包含路由的路径（path）、路由名称（name）、查询参数（query）和动态路径参数（params）等属性。其中，路由名称（name）是指在定义路由规则时为路由指定的一个唯一标识符，具体示例如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>{path: &#x27;/pathA&#x27;, name: &#x27;componentA&#x27;, component: ComponentA},</p></article><article id="p129"><small>第7章　/　第 129 页</small><h3>7.6.3 编程式路由</h3><p>当指定路由名称后，可以在编程式路由中通过路由名称引用对应的路由。编程式路由传参的示例如下。</p><a href="images/7-image6.png.png" target="_blank"><img loading="lazy" src="images/7-image6.png.png" alt="课件插图"></a><p>//传递动态路径参数（方式一）
+router.push({ name: &#x27;componentA&#x27;, params: {id: 1, name: &#x27;张三&#x27;} })
+//传递动态路径参数（方式二）
+router.push({ path: &#x27;/pathA/1/张三&#x27;})
+//传递查询参数
+router.push({ path: &#x27;/pathA&#x27;, query: {id : 1, name: &#x27;张三&#x27;} })</p></article><article id="p130"><small>第7章　/　第 130 页</small><h3>本章小结</h3><p>本章主要介绍了Vue的相关知识。首先讲解了Vue概述，其次讲解了Vue项目的创建和执行；然后讲解了Vue开发的基础知识，包括单文件组件、数据绑定以及ref()和reactive()两个函数；接着讲解了Vue指令和组件的相关知识；最后讲解了Vue路由。通过本章的学习，读者能够掌握Vue的一些基础知识，并能够使用Vue框架开发简单的前端项目。</p><p>本</p><p>章</p><p>小</p><p>结</p></article><article id="p131"><small>第7章　/　第 131 页</small>本章结束</article></section><a href="index.html#list">返回目录</a>　<a href="08.html">下一章 →</a></main></html>

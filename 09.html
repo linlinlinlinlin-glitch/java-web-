@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第9章 数据库编程</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#19334b;font:17px/1.85 "Microsoft YaHei",sans-serif;margin:0}main{max-width:940px;margin:auto;padding:16px}section,header{background:white;padding:clamp(16px,4vw,44px);border-radius:15px;margin:22px 0}header{background:#12344a;color:white}nav{margin:16px 0}header a{color:#9de8d8;display:inline-block;margin:4px 22px 3px 0}h1,h2,h3{line-height:1.4}h2{border-bottom:3px solid #008775;padding-bottom:12px}h3,summary{color:#007465;margin:26px 0 6px}small{color:#587183}p{margin:9px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e43;color:#e3f7ff;padding:17px;border-radius:9px;font:15px/1.65 Consolas,monospace}aside,details{background:#e9f7f3;padding:12px 16px;margin:15px 0;border-left:4px solid #158772}summary{cursor:pointer;margin:0;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:.94em;margin:16px 0}td,th{padding:8px;border:1px solid #cedde1;text-align:left;overflow-wrap:anywhere}th{background:#edf3f6}a{color:#067566}button{padding:9px;background:#def5ef;border:none;border-radius:6px;cursor:pointer}footer{text-align:right}section{overflow-wrap:anywhere}
+@media print{body,pre,header,header a{background:white;color:black;font-size:10.5pt}section{break-before:page}main,section,header{padding:0;margin:0}pre,details,tr,aside{break-inside:avoid}pre{border:1px solid #aaa;font-size:9pt}h3,h2{break-after:avoid}button,footer{display:none}}
+</style><main><style>img{max-width:100%;display:block;margin:10px auto}article{scroll-margin-top:66px;border-top:1px solid #b4ccd0;padding:16px 0}article p{white-space:pre-wrap}article:target{border-top:4px solid teal}form{position:sticky;top:0;background:#edf5f4;padding:8px;z-index:3}input{max-width:46%;padding:8px;border:1px solid #aac;border-radius:6px}div.tbl{overflow:auto}td{min-width:85px}td:last-child{min-width:175px}nav a{line-height:2}@media print{form{display:none}article{break-before:page}}</style><header><a href="index.html#list">← 目录与复习手册</a><h1>第9章 数据库编程</h1>共 59 页 · Ctrl + F 搜本章 · 点击图片放大</header><form action="search.html"><input name="q" placeholder="例如：请求转发" required> <button>搜索全部课件</button></form><form style="top:52px" onsubmit="location.hash='p'+Number(this.elements.page.value);return false"><a href="index.html#list">目录</a>　<input name="page" type="number" min="1" required max="59"> <button>跳页</button></form><section><article id="p1"><small>第9章　/　第 1 页</small><h3>第9章  数据库编程</h3><p>《Java Web程序设计任务教程（第3版）（AIGC版）》</p></article><article id="p2"><small>第9章　/　第 2 页</small><h3>学习目标/Target</h3><p>掌握JDBC的常用API，能够说出JDBC常用的接口和类，并简述它们的作用</p><p>了解JDBC，能够简述JDBC的概念及优点</p><p>掌握JDBC编程，能够独立编写JDBC程序来操作数据库中的数据</p><p>掌握数据库连接池，能够在JDBC程序中使用数据库连接池</p><p>掌握DbUtils的使用方法，能够使用DbUtils进行数据的增删改查操作，以及操作封装结果集</p></article><article id="p3"><small>第9章　/　第 3 页</small><h3>章节概述/ Summary</h3><p>在Web开发中，不可避免地要使用数据库存储和管理数据。在与数据库交互时，应用程序需要使用特定的技术来连接和操作数据库中的数据。其中，JDBC是Java用于访问关系数据库的一种技术，本章将讲解使用JDBC实现数据库编程。</p></article><article id="p4"><small>第9章　/　第 4 页</small><h3>目录/Contents</h3><p>01</p><p>02</p><p>JDBC简介</p><p>JDBC编程</p><p>03</p><p>数据库连接池</p><p>04</p><p>DbUtils</p></article><article id="p5"><small>第9章　/　第 5 页</small><h3>JDBC简介</h3><p>9.1</p></article><article id="p6"><small>第9章　/　第 6 页</small><h3>9.1.1  JDBC概述</h3><a href="images/9-image3.png.png" target="_blank"><img loading="lazy" src="images/9-image3.png.png" alt="课件插图"></a><p>了解JDBC概述，能够简述JDBC的概念及优点</p><p>先定一个小目标！</p></article><article id="p7"><small>第9章　/　第 7 页</small><h3>9.1.1  JDBC概述</h3><p>数据库编程是指使用编程语言与数据库进行交互的过程，主要涉及与数据库建立连接、执行SQL语句、读取和写入数据等操作。其中，驱动程序是根据数据库的规范和要求开发的程序，是连接和操作数据库的必要组件，不同的数据库可能有不同的规范和要求，因此提供的驱动程序也会有所差异。</p></article><article id="p8"><small>第9章　/　第 8 页</small><h3>9.1.1  JDBC概述</h3><a href="images/9-image4.png.png" target="_blank"><img loading="lazy" src="images/9-image4.png.png" alt="课件插图"></a><p>在JDBC（Java Database Connectivity，Java数据库互联）出现之前，各数据库厂商提供自己独立的数据库驱动程序，开发人员想要操作不同类型的数据库，需要编写专门针对每个数据库的程序。
+例如，要访问MySQL数据库就需要编写一种程序，要访问Oracle数据库就需要编写另一种程序。这种情况下，应用程序的可移植性非常差，因为每次切换数据库都需要修改和适配程序。</p></article><article id="p9"><small>第9章　/　第 9 页</small><h3>9.1.1  JDBC概述</h3><a href="images/9-image5.png.png" target="_blank"><img loading="lazy" src="images/9-image5.png.png" alt="课件插图"></a><p>JDBC的出现解决了上述问题，JDBC是一套访问数据库的标准Java类库，它定义了应用程序访问和操作数据库的API。通过JDBC，开发人员可以使用相同的API操作MySQL、Oracle或其他关系型数据库。</p></article><article id="p10"><small>第9章　/　第 10 页</small><h3>9.1.1  JDBC概述</h3><p>Java应用程序通过JDBC访问不同关系型数据库的流程如下图所示。</p><a href="images/9-image6.png.png" target="_blank"><img loading="lazy" src="images/9-image6.png.png" alt="课件插图"></a></article><article id="p11"><small>第9章　/　第 11 页</small><h3>9.1.2  JDBC常用API</h3><a href="images/9-image3.png.png" target="_blank"><img loading="lazy" src="images/9-image3.png.png" alt="课件插图"></a><p>掌握JDBC的常用API，能够说出JDBC常用的接口和类，并简述它们的作用</p><p>先定一个小目标！</p></article><article id="p12"><small>第9章　/　第 12 页</small><h3>9.1.2  JDBC常用API</h3><p>JDBC的 API主要位于java.sql包中，该包定义了一系列访问数据库的接口和类，Java程序开发人员可以利用这些接口和类，编写操作数据库数据的JDBC程序。下面将对JDBC常用API进行讲解。
+1. Driver接口
+Driver接口是JDBC驱动程序的核心接口之一，它定义了与数据库驱动程序进行通信的方法。每个数据库厂商都会提供实现了Driver接口的驱动程序，以支持应用程序与该数据库的连接。在编写JDBC程序时，需要把所使用的数据库驱动程序或类库加载到项目的classpath中。</p></article><article id="p13"><small>第9章　/　第 13 页</small><h3>9.1.2  JDBC常用API</h3><p>2. DriverManager类
+DriverManager类是用于管理JDBC驱动程序的类，该类中定义了注册驱动程序及获取数据库连接对象的静态方法，其常用方法如下表所示。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>static void registerDriver(Driver driver)</td><td>用于在DriverManager中注册给定的JDBC驱动程序</td></tr><tr><td>static Connection getConnection
+(String url,String user,String password)</td><td>用于建立和数据库的连接，并返回表示连接的Connection对象</td></tr></table></div><p>虽然DriverManager类提供的registerDriver()方法可以用于注册驱动程序，但是编写代码时，一般不会使用这个方法注册驱动程序。因为Driver接口的实现类中通常有一个静态代码块，该静态代码块内部会执行DriverManager对象的registerDriver()方法注册驱动程序。所以如果使用registerDriver()方法注册驱动程序，相当于注册了两次驱动程序。</p></article><article id="p14"><small>第9章　/　第 14 页</small><h3>9.1.2  JDBC常用API</h3><p>如果想要手动注册驱动，只需加载Driver类就可以实现，手动注册驱动程序的示例如下。
+
+
+com.mysql.cj.jdbc.Driver为需要注册到DriverManager的驱动类。需要注意的是，使用Class类的forName()方法注册驱动时，参数中指定的驱动类必须是类的全限定名。</p><p>Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);</p></article><article id="p15"><small>第9章　/　第 15 页</small><h3>9.1.2  JDBC常用API</h3><p>JDBC根据URL的信息与数据库建立连接，其URL需要按照特定的语法格式来配置。具体的URL格式会根据不同的数据库类型和驱动程序而有所变化，其中连接到MySQL数据库的URL语法格式如下。</p><p>jdbc:mysql://[hostname]:[port]/database-name[?参数键值对1&amp;参数键值对2…]</p></article><article id="p16"><small>第9章　/　第 16 页</small><h3>9.1.2  JDBC常用API</h3><p>对连接到MySQL数据库的URL语法格式中的各项解释如下。
+“jdbc:mysql://”：表示JDBC 驱动程序使用 MySQL协议进行连接。
+hostname：数据库的主机名或IP地址。
+port：数据库的端口号，如果连接的是本机MySQL数据库，并且使用MySQL的默认端口号3306，则URL中的[hostname]:[port]可以省略。
+database-name：数据库名称，如果需要在URL中定制连接的一些属性和配置，可以在数据库名称后面使用问号（?）进行声明，如果需要添加多个参数键值对，参数键值对之间使用&amp;进行连接。</p></article><article id="p17"><small>第9章　/　第 17 页</small><h3>9.1.2  JDBC常用API</h3><p>编写JDBC程序中，注册驱动和获取数据库连接的示例代码如下。</p><p>//注册驱动
+Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);
+//数据库的连接路径
+String url = &quot;jdbc:mysql://localhost:3306/jdbc&quot;;
+String username = &quot;root&quot;;
+String password = &quot;root&quot;;
+//获取数据库连接
+Connection conn = DriverManager.getConnection(url, username, password);</p></article><article id="p18"><small>第9章　/　第 18 页</small><h3>9.1.2  JDBC常用API</h3><p>小提示：
+
+如果使用MySQL 5版本及更高版本的驱动程序编写JDBC程序时，可以省略注册驱动的步骤。程序执行时会自动加载驱动包的META-INF/services/java.sql.Driver文件中的驱动类。MySQL 5的驱动类名称为com.mysql.jdbc.Driver，MySQL 8的驱动类为com.mysql.cj.jdbc.Driver。</p></article><article id="p19"><small>第9章　/　第 19 页</small><h3>9.1.2  JDBC常用API</h3><p>3. Connection接口
+
+Connection接口用于表示与数据库的连接，是进行数据库操作的主要入口点。可以通过Connection对象与数据库建立连接，并进行各种数据库操作，包括执行SQL查询、更新数据和进行事务管理等。</p></article><article id="p20"><small>第9章　/　第 20 页</small><h3>9.1.2  JDBC常用API</h3><p>Connection接口的常用方法如下表所示。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>Statement createStatement()</td><td>用于创建一个Statement对象，Statement对象可以执行静态SQL语句</td></tr><tr><td>PreparedStatement prepareStatement(String sql)</td><td>用于创建一个PreparedStatement对象，PreparedStatement对象可以执行预编译的SQL语句</td></tr><tr><td>void commit()</td><td>用于提交事务，使所有上一次提交/回滚后进行的更改成为持久更改，并释放当前Connection对象持有的所有数据库锁</td></tr><tr><td>void setAutoCommit(boolean autoCommit)</td><td>用于设置是否关闭自动提交模式</td></tr><tr><td>void roolback()</td><td>用于回滚事务，用于取消在当前事务中进行的所有更改，并释放当前Connection对象持有的所有数据库锁</td></tr><tr><td>void close()</td><td>用于关闭与数据库的连接并释放资源</td></tr></table></div></article><article id="p21"><small>第9章　/　第 21 页</small><h3>9.1.2  JDBC常用API</h3><p>Connection conn = DriverManager.getConnection(url, username, password);
+String sql = &quot;SELECT * FROM user WHERE id = 1&quot;; //定义SQL语句
+Statement stmt = conn.createStatement();   //获取执行SQL语句的对象 Statement
+try {
+	conn.setAutoCommit(false); // 关闭事务的自动提交，手动提交事务
+	stmt.executeUpdate(sql);     //执行SQL语句
+	conn.commit();                    // 提交事务
+} catch (Exception throwables) {
+	conn.rollback();                    // 回滚事务
+	throwables.printStackTrace();
+}
+stmt.close();                                  //释放资源
+conn.close();</p><p>编写JDBC程序时，通过Connection进行事物管理的示例如右所示。</p></article><article id="p22"><small>第9章　/　第 22 页</small><h3>9.1.2  JDBC常用API</h3><p>4. Statement接口
+
+Statement接口是Java中用于执行SQL语句的重要接口之一，该接口的实例可以通过Connection对象的createStatement()方法获取，通过该接口实例可以将静态SQL语句发送到数据库中进行编译与执行，并返回数据库的处理结果。
+静态SQL语句是指在编译时就确定好的SQL语句，其结构和内容在程序运行期间不会发生变化。</p></article><article id="p23"><small>第9章　/　第 23 页</small><h3>9.1.2  JDBC常用API</h3><p>Statement接口提供了三个常用方法用于执行SQL语句，具体如下表所示。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>boolean execute(String sql)</td><td>用于执行SQL语句，该方法执行SQL语句后可能会返回多个结果，如果执行后结果为ResultSet对象，则返回true；如果执行后结果为受影响的行数或没有任何结果，则返回false</td></tr><tr><td>int executeUpdate(String sql)</td><td>用于执行SQL中的INSERT、UPDATE和DELETE语句。该方法返回一个int类型的值，表示数据库中受SQL语句影响的行数</td></tr><tr><td>ResultSet executeQuery(String sql)</td><td>用于执行SQL中的SELECT语句，该方法返回一个表示查询结果的ResultSet对象</td></tr></table></div></article><article id="p24"><small>第9章　/　第 24 页</small><h3>9.1.2  JDBC常用API</h3><p>5. PrepareStatement接口
+JDBC API中的Statement接口可以用于执行SQL语句，从而实现对数据库的操作。然而，当使用 Statement接口执行用户输入的SQL语句时，如果不对输入的SQL语句进行把控，就可能受到SQL注入攻击。攻击者可以通过恶意构造的输入来改变SQL语句的逻辑结构，导致不安全的操作发生。
+为此，JDBC API提供了扩展的PreparedStatement接口，该接口的对象可以执行预编译的SQL语句。
+预编译的SQL语句支持在SQL语句中使用占位符来代替具体的参数值，在每次执行时只需传递参数，而无须重新解析和编译SQL语句，提高了代码的可读性和数据库操作的灵活性。</p></article><article id="p25"><small>第9章　/　第 25 页</small><h3>9.1.2  JDBC常用API</h3><p>PreparedStatement接口还提供了一系列setter方法，用于将具体的参数值赋值给指定的占位符，常用方法如下。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>int executeUpdate()</td><td>用于执行INSERT、UPDATE或DELETE语句</td></tr><tr><td>ResultSet executeQuery()</td><td>用于执行SELECT语句，并返回结果集</td></tr><tr><td>void setInt(int parameterIndex, int x)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为int类型的参数x</td></tr><tr><td>void setFloat(int parameterIndex,float f)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为float类型的参数f</td></tr><tr><td>void setLong(int parameterIndex,long l)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为long类型的参数l</td></tr></table></div></article><article id="p26"><small>第9章　/　第 26 页</small><h3>9.1.2  JDBC常用API</h3><div class="tbl"><table><tr><td>方法声明</td><td>功能描述</td></tr><tr><td>void setDouble(int parameterIndex,double d)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为double类型的参数d</td></tr><tr><td>void setBoolean(int parameterIndex,boolean b)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为boolean类型的参数b</td></tr><tr><td>void setString(int parameterIndex,String x)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为String类型的参数x</td></tr><tr><td>void setObject(int parameterIndex,Object o)</td><td>用于将SQL语句中parameterIndex位置的占位符赋值为Object 类型的参数o</td></tr></table></div></article><article id="p27"><small>第9章　/　第 27 页</small><h3>9.1.2  JDBC常用API</h3><p>6. ResultSet接口
+
+ResultSet接口是JDBC中用于表示数据库查询结果集的接口，执行查询语句得到的结果集会被封装到一个ResultSet对象中。可以将ResultSet对象看作一个包含多个数据行的表格，每一行代表结果集中的一条记录，每一列代表每个字段的值。
+
+ResultSet接口内部维护着一个游标，用于指示当前行的位置。初始化ResultSet对象时，游标位于第一行之前的位置。通过调用next()方法，可以将游标移动到下一行。</p></article><article id="p28"><small>第9章　/　第 28 页</small><h3>9.1.2  JDBC常用API</h3><p>ResultSet接口的常用方法如下表所示。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>String getString(int columnIndex)</td><td>通过字段的索引获取String类型的值，参数columnIndex代表字段在查询结果中的索引</td></tr><tr><td>String getString(String columnName)</td><td>通过字段的名称获取String类型的值，参数columnName代表字段的名称</td></tr><tr><td>int getInt(int columnIndex)</td><td>通过字段的索引获取int类型的值，参数columnIndex代表字段在查询结果中的索引</td></tr><tr><td>int getInt(String columnName)</td><td>通过字段的名称获取int类型的值。参数columnName代表字段的名称</td></tr><tr><td>boolean absolute(int row)</td><td>将游标移动到结果集的第row条记录</td></tr><tr><td>boolean previous()</td><td>将游标从结果集的当前位置移动到上一条记录</td></tr></table></div></article><article id="p29"><small>第9章　/　第 29 页</small><h3>9.1.2  JDBC常用API</h3><div class="tbl"><table><tr><td>方法声明</td><td>功能描述</td></tr><tr><td>boolean next()</td><td>将游标从结果集的当前位置移动到下一条记录</td></tr><tr><td>void beforeFirst()</td><td>将游标移动到结果集开头（第一条记录之前）</td></tr><tr><td>void afterLast()</td><td>将游标指针移动到结果集末尾（最后一条记录之后）</td></tr><tr><td>boolean first()</td><td>将游标移动到结果集的第一条记录</td></tr><tr><td>boolean last()</td><td>将游标移动到结果集的最后一条记录</td></tr><tr><td>int getRow()</td><td>返回当前记录的行号</td></tr><tr><td>Statement getStatement()</td><td>返回生成结果集的Statement对象</td></tr><tr><td>void close()</td><td>释放此ResultSet对象的数据库和JDBC资源</td></tr></table></div></article><article id="p30"><small>第9章　/　第 30 页</small><h3>9.1.2  JDBC常用API</h3><p>ResultSet移动结果集的游标和获取结果集数据的示例如下所示。</p><p>//执行SQL并获取结果集
+ResultSet rs = stmt.executeQuery(sql);
+// 光标向下移动一行，并且判断当前行是否有数据
+while (rs.next()){
+	//根据字段的名称获取结果集中的数据
+	int id = rs.getInt(&quot;id&quot;);
+	String name = rs.getString(&quot;username&quot;);
+//根据字段的索引获取结果集中的数据
+	String pwd = rs.getString(3);
+}
+//释放资源
+rs.close();</p></article><article id="p31"><small>第9章　/　第 31 页</small><h3>JDBC编程</h3><p>9.2</p></article><article id="p32"><small>第9章　/　第 32 页</small><h3>9.2  JDBC编程</h3><a href="images/9-image3.png.png" target="_blank"><img loading="lazy" src="images/9-image3.png.png" alt="课件插图"></a><p>掌握JDBC编程，能够独立编写JDBC程序操作数据库中的数据</p><p>先定一个小目标！</p></article><article id="p33"><small>第9章　/　第 33 页</small><h3>9.2  JDBC编程</h3><p>加载并注册
+数据库驱动程序</p><p>通过DriverManager
+获取数据库连接</p><p>通过Connection对象
+获取Statement对象</p><p>关闭连接，释放资源</p><p>操作ResultSet结果集</p><p>执行SQL语句</p><p>使用JDBC的常用API编写JDBC程序的大致步骤如下。</p></article><article id="p34"><small>第9章　/　第 34 页</small><h3>9.2  JDBC编程</h3><p>案例演示</p><p>下面根据上述步骤编写一个JDBC程序，用于查询数据库中的数据并输出在控制台。
+1. 创建数据库和表
+在MySQL中创建一个名称为jdbc_demo的数据库，在该数据库中创建一个tb_space表用于存储航天里程碑的信息。</p><p>CREATE DATABASE IF NOT EXISTS jdbc_demo CHARACTER SET utf8mb4;
+USE jdbc_demo;
+CREATE TABLE t_space(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	name VARCHAR(40),
+         type VARCHAR(40),
+	launchTime DATE		
+);</p></article><article id="p35"><small>第9章　/　第 35 页</small><h3>9.2  JDBC编程</h3><p>为了便于后续测试，在tb_space表中插入3条数据。</p><p>INSERT INTO t_space(name,type,launchtime) 
+	VALUES (&#x27;嫦娥六号&#x27;,&#x27;探月工程&#x27;,&#x27;2024-5-3&#x27;),
+	(&#x27;神舟十八号&#x27;,&#x27;载人飞船&#x27;,&#x27;2024-4-25&#x27;),
+	(&#x27;天舟七号&#x27;,&#x27;货运飞船&#x27;,&#x27;2024-1-17&#x27;)</p></article><article id="p36"><small>第9章　/　第 36 页</small><h3>9.2  JDBC编程</h3><p>为了查看数据是否插入成功，使用SELECT语句查询tb_space表中的数据，执行结果如下图所示。</p><a href="images/9-image7.png.png" target="_blank"><img loading="lazy" src="images/9-image7.png.png" alt="课件插图"></a></article><article id="p37"><small>第9章　/　第 37 页</small><h3>9.2  JDBC编程</h3><p>2. 创建项目，导入驱动程序
+在IDEA中创建一个Maven Web项目，在项目的pom.xml文件中添加MySQL的数据库驱动程序的依赖。
+
+3. 编写JDBC程序
+在项目的src/main目录下新建一个名称为java的文件夹，在该文件夹中新建一个包com.itheima.test，在该包中创建类TestJDBC，用于获取t_space表中的数据并在IDEA控制台输出。</p></article><article id="p38"><small>第9章　/　第 38 页</small><h3>9.2  JDBC编程</h3><p>运行程序，结果如下。</p><a href="images/9-image8.png.png" target="_blank"><img loading="lazy" src="images/9-image8.png.png" alt="课件插图"></a></article><article id="p39"><small>第9章　/　第 39 页</small><h3>数据库连接池</h3><p>9.3</p></article><article id="p40"><small>第9章　/　第 40 页</small><h3>9.3  数据库连接池</h3><a href="images/9-image3.png.png" target="_blank"><img loading="lazy" src="images/9-image3.png.png" alt="课件插图"></a><p>熟悉数据库连接池，能够在JDBC程序中使用数据库连接池</p><p>先定一个小目标！</p></article><article id="p41"><small>第9章　/　第 41 页</small><h3>9.3  数据库连接池</h3><p>在JDBC编程中，默认情况下每次连接数据库都会创建一个Connection对象，使用完毕就会将其销毁。每一个数据库连接对象都对应一个物理的数据库连接，如果有大量并发访问时，频繁地创建、销毁数据库连接对象会影响数据库的访问效率，甚至导致数据库崩溃。</p><a href="images/9-image9.png.png" target="_blank"><img loading="lazy" src="images/9-image9.png.png" alt="课件插图"></a></article><article id="p42"><small>第9章　/　第 42 页</small><h3>9.3  数据库连接池</h3><p>为了解决上述这种问题，数据库连接池应运而生。数据库连接池是个容器，负责分配、管理数据库连接对象，通过数据库连接池，程序可以复用连接对象，而不是每次连接数据库都重新创建和销毁数据库连接对象，可以大大提高系统的性能和效率。</p></article><article id="p43"><small>第9章　/　第 43 页</small><h3>9.3  数据库连接池</h3><p>数据库连接池操作数据库的过程如下图所示。</p><a href="images/9-image10.png.png" target="_blank"><img loading="lazy" src="images/9-image10.png.png" alt="课件插图"></a></article><article id="p44"><small>第9章　/　第 44 页</small><h3>9.3  数据库连接池</h3><p>为了更加方便地使用和管理数据库连接池，Java提供了DataSource接口，该接口为应用程序提供了标准化和可重用的方式管理和提供数据库连接。DataSource 接口提供了两个获取数据库连接对象的方法，具体如下。</p><p>//方法一：
+Connection getConnection() 
+//方法二：
+Connection getConnection(String username, String password)</p></article><article id="p45"><small>第9章　/　第 45 页</small><h3>9.3  数据库连接池</h3><p>目前，许多厂商和组织已经实现了DataSource接口并提供相应的数据库连接池，常见的数据库连接池包括DBCP、C3P0和Druid等。不同数据库连接池的底层实现可能存在差异，但使用方法基本相似。下面以Druid为例讲解数据库连接池的使用。</p></article><article id="p46"><small>第9章　/　第 46 页</small><h3>9.3  数据库连接池</h3><p>Druid是阿里巴巴公司旗下开源的数据库连接池项目，其功能强大，性能也比较优秀。下面讲解Druid的使用步骤。
+1.导入Druid依赖包
+在项目的pom.xml文件中添加Druid的相关依赖，具体如下所示。</p><p>&lt;!--Druid的依赖--&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.alibaba&lt;/groupId&gt;
+  &lt;artifactId&gt;druid&lt;/artifactId&gt;
+  &lt;version&gt;1.2.16&lt;/version&gt;
+&lt;/dependency&gt;</p></article><article id="p47"><small>第9章　/　第 47 页</small><h3>9.3  数据库连接池</h3><p>2.创建配置文件
+在项目的src/main/resources文件夹下新建配置文件druid.properties，用于存放数据库连接信息。</p><p>driverClassName=com.mysql.cj.jdbc.Driver
+url=jdbc:mysql://localhost:3306/jdbc_demo?useSSL=true&amp;
+        serverTimezone=UTC
+username=root
+password=root
+# 初始化连接数量
+initialSize=5
+# 最大连接数
+maxActive=10
+# 最大等待时间
+maxWait=3000</p></article><article id="p48"><small>第9章　/　第 48 页</small><h3>9.3  数据库连接池</h3><p>3.创建数据库连接池并获取连接对象
+Druid提供了一个用于创建和管理数据库连接池的工厂类DruidDataSourceFactory，该类提供了用于创建数据库连接池对象的方法createDataSource()。
+下面通过代码创建数据库连接池并获取数据库连接对象。在项目的com.itheim.test包下创建一个类TestDruid，在该类中加载数据库连接的配置文件，并根据配置信息创建数据库连接池对象，然后通过数据库连接池对象获取数据库连接对象。</p><a href="images/9-image11.png.png" target="_blank"><img loading="lazy" src="images/9-image11.png.png" alt="课件插图"></a></article><article id="p49"><small>第9章　/　第 49 页</small><h3>DbUtils</h3><p>9.4</p></article><article id="p50"><small>第9章　/　第 50 页</small><h3>9.4  DbUtils</h3><a href="images/9-image3.png.png" target="_blank"><img loading="lazy" src="images/9-image3.png.png" alt="课件插图"></a><p>掌握DbUtils的使用，能够使用DbUtils进行数据的增删改查</p><p>先定一个小目标！</p></article><article id="p51"><small>第9章　/　第 51 页</small><h3>9.4  DbUtils</h3><a href="images/9-image4.png.png" target="_blank"><img loading="lazy" src="images/9-image4.png.png" alt="课件插图"></a><p>使用JDBC进行开发时，像SQL中传递参数值，以及处理结果的时候比较繁琐，导致冗余代码较多，对此，可以将JDBC常用的一些功能进行封装，提高编程效率。
+Commons DbUtils是一个开源的JDBC工具类库。它对JDBC进行了简单的封装，简化了JDBC进行数据查询和记录读取操作。</p></article><article id="p52"><small>第9章　/　第 52 页</small><h3>9.4  DbUtils</h3><p>1.  QueryRunner类</p><p>QueryRunner类提供了对SQL语句操作的API，它封装的查询、插入、更新和删除等数据库操作方法，可以更方便地进行数据库操作。QueryRunner类常用的构造方法和方法如下表所示。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>QueryRunner()</td><td>用于创建一个与数据库无关的QueryRunner对象，后期再操作数据库时，需要手动提供一个Connection对象</td></tr><tr><td>QueryRunner(DataSource ds)</td><td>用于根据数据源ds创建QueryRunner对象</td></tr><tr><td>int update(Connection conn,String sql,
+   Object... params)</td><td>用于执行增加、删除和更新等数据操作，其中传入的参数 params 会赋值到SQL语句的占位符中，并根据数据库连接对象执行SQL语句</td></tr></table></div></article><article id="p53"><small>第9章　/　第 53 页</small><h3>9.4  DbUtils</h3><p>1.  QueryRunner类</p><p>接上页表格。</p><div class="tbl"><table><tr><td>方法</td><td>描述</td></tr><tr><td>int update(String sql, Object... params)</td><td>用于执行增加、删除和更新等数据操作，和上一行方法的区别在于它需要从构造方法的数据源DataSource中获得 Connection对象</td></tr><tr><td>query(Connection conn, String sql, ResultSetHandler&lt;T&gt; rsh,
+Object... params)</td><td>用于执行表数据的查询操作，其中传入的params参数会赋值到SQL语句的占位符中，并使用结果集处理器rsh处理查询结果</td></tr><tr><td>query(String sql, ResultSetHandler&lt;T&gt; rsh, Object... params)</td><td>用于执行表数据的查询操作，与上一行方法的区别在于它需要从构造方法的数据源DataSource中获得 Connection对象</td></tr></table></div></article><article id="p54"><small>第9章　/　第 54 页</small><h3>9.4  DbUtils</h3><p>2. ResultSetHandler接口</p><p>ResultSetHandler接口是一个用于处理JDBC查询操作结果集的接口，它定义了一系列方法来将结果集中的数据转换为特定的对象或数据结构，从而使程序能够更方便地处理和使用这些数据。为了满足对结果集进行多种形式的封装的需求，Dbutils中提供了很多ResultSetHandler接口的实现类，常见的如下所示。
+①　ArrayHandler：将结果集中的第一条记录封装到一个Object[]数组中，数组中的元素分别表示该记录中每一个字段的值。
+②  ArrayListHandler：将结果集中的所有记录封装到List&lt;Object[]&gt; 集合中，其中每个 Object[] 数组表示一条记录。</p></article><article id="p55"><small>第9章　/　第 55 页</small><h3>9.4  DbUtils</h3><p>2. ResultSetHandler接口</p><p>③　BeanHandler：将结果集中第一条记录封装到一个指定的JavaBean中。
+④　BeanListHandler：将结果集中的每一条记录封装到指定的JavaBean中，再将这些JavaBean封装到List集合中。
+⑤　ColumnListHandler：将结果集中指定字段的值封装到一个List集合中。
+⑥　ScalarHandler：将结果集的第一行第一列封装到一个Object对象中。</p></article><article id="p56"><small>第9章　/　第 56 页</small><h3>9.4  DbUtils</h3><p>为了能够更好地理解如何使用DbUtils简化JDBC操作，下面通过一个案例演示DbUtils的使用，在该案例中使用QueryRunner类查询jdbc_demo数据库下t_space表中的数据，并将查询结果封装到指定JavaBean类型的集合中。
+（1）引入依赖
+（2）创建实体类
+（3）创建测试类</p><a href="images/9-image12.png.png" target="_blank"><img loading="lazy" src="images/9-image12.png.png" alt="课件插图"></a></article><article id="p57"><small>第9章　/　第 57 页</small><h3>AI编程任务：服装数据后台管理</h3><p>本任务要求根据提供的网上衣橱前端项目，编写程序实现网上衣橱系统的服装数据后台管理功能，实现对所有服装数据进行增删改查，具体说明如下。
+①　用户进入系统后可以看到所有服装数据，每件服装包括编号、名称、风格和价格四个信息，用户可以根据服装名称查找对应服装。
+②　用户可以添加服装数据，输用户入服装的名称、风格和价格后提交添加请求，页面提示添加结果并刷新页面，展示添加后最新的服装数据。
+③　用户可以修改服装数据，用户输入修改后服装的名称、风格和价格后提交修改请求，页面提示修改结果并刷新页面，展示修改后最新的服装数据。
+④　用户可以删除服装数据，当单击某件服装后的“删除”按钮时，删除该服装，提示删除结果并刷新页面，展示删除后最新的服装数据。
+为了提供编程的效率，本任务基于AI编程助手实现。</p></article><article id="p58"><small>第9章　/　第 58 页</small><h3>本章小结</h3><p>本章主要对数据库编程进行了讲解。首先讲解了JDBC的基础知识，包括JDBC的概念和常用API；然后讲解了JDBC编程；接着讲解了数据库连接池；最后讲解了一个JDBC工具类库DbUtils。通过本章的学习，读者可以对JDBC有较为深入地了解，为后续Web项目的开发奠定基础。</p><p>本</p><p>章</p><p>小</p><p>结</p></article><article id="p59"><small>第9章　/　第 59 页</small>本章结束</article></section><a href="index.html#list">返回目录</a>　<a href="10.html">下一章 →</a></main></html>
